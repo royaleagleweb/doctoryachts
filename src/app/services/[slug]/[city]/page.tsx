@@ -64,8 +64,6 @@ export default async function ServiceCityPage({ params }: PageProps) {
 
   const { service, location, path } = pair;
   const name = serviceDisplayName(service);
-  const hero = service.images[0];
-  const secondary = service.images[1] ?? service.images[0];
   const content = serviceCityContent(service, location);
   const faqs = serviceCityFaqs(service, location);
 
@@ -109,7 +107,6 @@ export default async function ServiceCityPage({ params }: PageProps) {
         eyebrow={`${location.region} · ${location.state}${service.duration ? ` · ${service.duration}` : ""}`}
         title={serviceCityH1(service, location)}
         description={`Mobile and dockside ${name.toLowerCase()} for boat and yacht owners in ${location.name}—diagnose first, free estimates, clear notes.`}
-        image={{ src: hero.src, alt: `${name} in ${location.name}, FL — ${hero.alt}` }}
         actions={
           <>
             <Button href={`/book?service=${service.id}`}>Book in {location.shortName}</Button>
@@ -183,13 +180,8 @@ export default async function ServiceCityPage({ params }: PageProps) {
 
           <div className="shot">
             <div className="shot-img relative aspect-[16/10]">
-              <ChartPlate seed={secondary.src.length} icon={service.icon} />
+              <ChartPlate seed={service.id.length + location.slug.length} icon={service.icon} />
             </div>
-            {secondary.caption && (
-              <div className="border-t border-line px-4 py-3 text-[0.65rem] text-steel">
-                {secondary.caption} · {location.name}
-              </div>
-            )}
           </div>
 
           <section>

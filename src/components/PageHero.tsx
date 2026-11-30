@@ -1,11 +1,6 @@
 import type { ReactNode } from "react";
 import { CoastChart, CompassRose } from "@/components/Nautical";
 
-export type PageHeroImage = {
-  src: string;
-  alt: string;
-};
-
 type PageHeroProps = {
   eyebrow?: string;
   kicker?: ReactNode;
@@ -13,14 +8,12 @@ type PageHeroProps = {
   subhead?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
-  image?: PageHeroImage;
   meta?: ReactNode;
-  priority?: boolean;
   size?: "default" | "display";
   showMap?: boolean;
 };
 
-/** Full-bleed hero: photo with a cool ink scrim, tight Plex, brass accent. */
+/** Navy band hero. Photo treatment was removed; brass type sits on the ink ground. */
 export function PageHero({
   eyebrow,
   kicker,
@@ -28,14 +21,10 @@ export function PageHero({
   subhead,
   description,
   actions,
-  image,
   meta,
-  priority,
   size = "default",
   showMap = false,
 }: PageHeroProps) {
-  void image;
-  void priority;
   const classes = [
     "page-hero",
     "page-hero--band",
@@ -52,7 +41,6 @@ export function PageHero({
           <CompassRose />
         </div>
       )}
-      <div className="page-hero__veil" aria-hidden />
       <div className="wrap page-hero__grid">
         <div className="page-hero__copy">
           {meta}

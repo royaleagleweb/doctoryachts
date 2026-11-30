@@ -10,7 +10,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Section } from "@/components/Section";
-import { images } from "@/lib/images";
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
 import { getLocalizedServices } from "@/lib/services-localized";
 import { site } from "@/lib/site";
@@ -57,7 +56,6 @@ export default function SpanishAboutPage() {
         title="Mecánico independiente de botes y yates en el sur de la Florida"
         subhead="Primero diagnosticamos. En el muelle."
         description="Fort Lauderdale, Miami y muelles cercanos. Motores, eléctrico, enfriamiento, diagnóstico, mantenimiento."
-        image={{ src: images.aboutHero.src, alt: images.aboutHero.altEs }}
         actions={
           <>
             <Button href="/es/reservar">Reservar visita</Button>
@@ -134,7 +132,7 @@ export default function SpanishAboutPage() {
           <div>
             <div className="shot">
               <div className="shot-img relative aspect-[4/3]">
-                <ChartPlate seed={images.gallery.maintenance.src.length} icon="maintenance" />
+                <ChartPlate seed={7} icon="maintenance" />
               </div>
               <div className="border-t border-line px-4 py-3 text-sm text-steel">
                 Horario · {site.hoursEs} · {site.phone}

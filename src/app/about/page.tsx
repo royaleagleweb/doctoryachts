@@ -10,7 +10,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Section } from "@/components/Section";
-import { images } from "@/lib/images";
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -60,7 +59,6 @@ export default function AboutPage() {
         title="Independent boat & yacht mechanic for South Florida"
         subhead="Diagnose first. Dockside."
         description="Fort Lauderdale, Miami, and nearby docks. Engines, electrical, cooling, diagnostics, maintenance."
-        image={images.aboutHero}
         actions={
           <>
             <Button href="/book">Book a visit</Button>
@@ -158,7 +156,7 @@ export default function AboutPage() {
           <div>
             <div className="shot">
               <div className="shot-img relative aspect-[4/3]">
-                <ChartPlate seed={images.gallery.maintenance.src.length} icon="maintenance" />
+                <ChartPlate seed={7} icon="maintenance" />
               </div>
               <div className="border-t border-line px-4 py-3 text-sm text-steel">
                 Shop hours · {site.hours} · {site.phone}

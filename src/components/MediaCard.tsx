@@ -4,34 +4,32 @@ import { ChartPlate } from "@/components/Nautical";
 
 type MediaCardProps = {
   href?: string;
-  image: { src: string; alt: string };
   mark?: string;
+  seed?: number;
   title?: ReactNode;
   kicker?: string;
   description?: ReactNode;
   footer?: ReactNode;
 };
 
-/**
- * Image + caption tile matching service/location card geometry (16/10).
- * Kickers/captions must come from real image metadata — do not invent job claims.
- */
+/** Chart tile for service and location indexes. No photograph. */
 export function MediaCard({
   href,
-  image,
   mark,
+  seed,
   title,
   kicker,
   description,
   footer,
 }: MediaCardProps) {
+  const plateSeed = seed ?? (typeof title === "string" ? title.length : kicker?.length ?? 1);
   const body = (
     <article className="media-card group flex h-full flex-col">
       <div className="media-card__shot relative aspect-[16/10] overflow-hidden">
-        <ChartPlate seed={image.src.length} icon={mark} />
+        <ChartPlate seed={plateSeed} icon={mark} />
       </div>
       {(kicker || title || description || footer) && (
-        <div className="flex flex-1 flex-col pt-4">
+        <div className="flex flex-1 flex-col">
           {kicker && <p className="text-sm font-medium text-gold">{kicker}</p>}
           {title && (
             <h3 className="font-display text-lg font-bold tracking-tight">{title}</h3>

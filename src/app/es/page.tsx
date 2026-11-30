@@ -12,7 +12,6 @@ import { ReviewLinks } from "@/components/ReviewLinks";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
-import { images } from "@/lib/images";
 import { locationPath, servicePath } from "@/lib/i18n";
 import { publicLocations } from "@/lib/locations";
 import { homeMetaDescriptionEs } from "@/lib/page-meta";
@@ -123,7 +122,7 @@ export default function SpanishHomePage() {
       </Section>
 
       <Section tone="soft">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+        <div className="max-w-3xl">
           <div className="reveal-in space-y-8">
             <AnswerBox
               label="Respuesta rápida"
@@ -212,18 +211,14 @@ export default function SpanishHomePage() {
           </Link>
         </div>
         <div className="shop-grid shop-grid--areas">
-          {publicLocations.map((loc) => {
-            const img = images.locations[loc.slug as keyof typeof images.locations];
-            return (
-              <MediaCard
-                key={loc.slug}
-                href={locationPath(loc.slug, "es")}
-                image={img}
-                title={loc.name}
-                description={loc.region}
-              />
-            );
-          })}
+          {publicLocations.map((loc) => (
+            <MediaCard
+              key={loc.slug}
+              href={locationPath(loc.slug, "es")}
+              title={loc.name}
+              description={loc.region}
+            />
+          ))}
         </div>
       </Section>
 
