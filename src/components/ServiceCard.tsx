@@ -20,6 +20,8 @@ export function ServiceCard({ service, compact = false, locale = "en" }: Service
   return (
     <MediaCard
       href={servicePath(enSlug, locale)}
+      mark={service.icon}
+      seed={service.id.length}
       title={service.title}
       description={compact ? undefined : service.summary}
       footer={

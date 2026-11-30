@@ -1,24 +1,33 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ChartPlate } from "@/components/Nautical";
 
 type MediaCardProps = {
   href?: string;
+  mark?: string;
+  seed?: number;
   title?: ReactNode;
   kicker?: string;
   description?: ReactNode;
   footer?: ReactNode;
 };
 
-/** Text tile for service and location indexes. No photograph. */
+/** Chart tile for service and location indexes. No photograph. */
 export function MediaCard({
   href,
+  mark,
+  seed,
   title,
   kicker,
   description,
   footer,
 }: MediaCardProps) {
+  const plateSeed = seed ?? (typeof title === "string" ? title.length : kicker?.length ?? 1);
   const body = (
     <article className="media-card group flex h-full flex-col">
+      <div className="media-card__shot relative aspect-[16/10] overflow-hidden">
+        <ChartPlate seed={plateSeed} icon={mark} />
+      </div>
       {(kicker || title || description || footer) && (
         <div className="flex flex-1 flex-col">
           {kicker && <p className="text-sm font-medium text-gold">{kicker}</p>}

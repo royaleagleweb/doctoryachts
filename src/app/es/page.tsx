@@ -6,6 +6,7 @@ import { CTA } from "@/components/CTA";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { MediaCard } from "@/components/MediaCard";
+import { ChartPlate } from "@/components/Nautical";
 import { PageHero } from "@/components/PageHero";
 import { ReviewLinks } from "@/components/ReviewLinks";
 import { Section } from "@/components/Section";
@@ -73,6 +74,7 @@ export default function SpanishHomePage() {
 
       <PageHero
         size="display"
+        showMap
         eyebrow="Doctor Yachts · el sur de la Florida"
         kicker="Primero diagnosticamos. En el muelle."
         title="Mecánico de yates móvil en Fort Lauderdale"
@@ -143,6 +145,17 @@ export default function SpanishHomePage() {
               </p>
             </div>
           </div>
+          <div className="reveal-in grid gap-3 sm:grid-cols-2 lg:sticky lg:top-36">
+            <div className="shot relative aspect-[4/5] sm:row-span-2 sm:aspect-auto sm:min-h-[26rem]">
+              <ChartPlate seed={3} icon="engine" />
+            </div>
+            <div className="shot relative aspect-[4/3]">
+              <ChartPlate seed={5} icon="electrical" />
+            </div>
+            <div className="shot relative aspect-[4/3]">
+              <ChartPlate seed={8} icon="diagnostics" />
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -165,7 +178,10 @@ export default function SpanishHomePage() {
       </Section>
 
       <Section tone="soft">
-        <div className="max-w-3xl">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="shot relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
+            <ChartPlate seed={11} icon="maintenance" />
+          </div>
           <div className="reveal-in flex flex-col justify-center py-2">
             <SectionHeading
               eyebrow="Por qué Doctor Yachts"

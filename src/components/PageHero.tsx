@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CoastChart, CompassRose } from "@/components/Nautical";
 
 type PageHeroProps = {
   eyebrow?: string;
@@ -9,6 +10,7 @@ type PageHeroProps = {
   actions?: ReactNode;
   meta?: ReactNode;
   size?: "default" | "display";
+  showMap?: boolean;
 };
 
 /** Navy band hero. Photo treatment was removed; brass type sits on the ink ground. */
@@ -21,17 +23,24 @@ export function PageHero({
   actions,
   meta,
   size = "default",
+  showMap = false,
 }: PageHeroProps) {
   const classes = [
     "page-hero",
     "page-hero--band",
     size === "display" ? "page-hero--display" : "",
+    showMap ? "page-hero--map" : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
     <section className={classes}>
+      {showMap ? null : (
+        <div className="page-hero__compass">
+          <CompassRose />
+        </div>
+      )}
       <div className="wrap page-hero__grid">
         <div className="page-hero__copy">
           {meta}
@@ -42,6 +51,7 @@ export function PageHero({
           {description && <div className="page-hero__desc">{description}</div>}
           {actions && <div className="page-hero__actions">{actions}</div>}
         </div>
+        {showMap ? <CoastChart /> : null}
       </div>
     </section>
   );

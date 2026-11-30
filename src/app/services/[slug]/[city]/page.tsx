@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChartPlate } from "@/components/Nautical";
 import { notFound } from "next/navigation";
 import { AnswerBox } from "@/components/AnswerBox";
 import { Button } from "@/components/Button";
@@ -176,6 +177,12 @@ export default async function ServiceCityPage({ params }: PageProps) {
               ))}
             </ul>
           </section>
+
+          <div className="shot">
+            <div className="shot-img relative aspect-[16/10]">
+              <ChartPlate seed={service.id.length + location.slug.length} icon={service.icon} />
+            </div>
+          </div>
 
           <section>
             <h2 className="font-display text-2xl font-semibold text-navy">

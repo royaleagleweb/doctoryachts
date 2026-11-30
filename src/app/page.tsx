@@ -6,6 +6,7 @@ import { CTA } from "@/components/CTA";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { MediaCard } from "@/components/MediaCard";
+import { ChartPlate, CoastChart } from "@/components/Nautical";
 import { ReviewLinks } from "@/components/ReviewLinks";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -29,27 +30,26 @@ export default function HomePage() {
     <>
       <JsonLd data={faqJsonLd([...homeFaqs])} />
 
-      <section className="lux-hero" aria-labelledby="home-hero-title">
-        <div className="lux-hero__veil" aria-hidden />
-        <div className="lux-hero__sheen" aria-hidden />
-        <div className="wrap lux-hero__inner">
-          <div className="lux-hero__glass">
-            <p className="eyebrow lux-hero__eyebrow">Doctor Yachts · South Florida</p>
-            <p className="lux-hero__kicker">Diagnose first. Dockside.</p>
-            <h1 id="home-hero-title" className="lux-serif lux-hero__title">
+      <section className="chart-hero" aria-labelledby="home-hero-title">
+        <div className="wrap chart-hero__layout">
+          <div className="chart-hero__copy">
+            <p className="eyebrow">Doctor Yachts · South Florida</p>
+            <p className="chart-hero__kicker">Diagnose first. Dockside.</p>
+            <h1 id="home-hero-title" className="chart-hero__title">
               Mobile boat mechanic in Fort Lauderdale
             </h1>
-            <p className="lux-hero__subhead">The mechanic who comes to the boat.</p>
-            <p className="lux-hero__desc">
+            <p className="chart-hero__subhead">The mechanic who comes to the boat.</p>
+            <p className="chart-hero__desc">
               Fort Lauderdale, Miami, and nearby docks. We confirm by phone during Mon–Sat 7–6.
             </p>
-            <div className="lux-hero__actions">
+            <div className="chart-hero__actions">
               <Button href="/book">Book a visit</Button>
               <Button href={site.phoneHref} variant="ghost">
                 Call {site.phone}
               </Button>
             </div>
           </div>
+          <CoastChart />
         </div>
       </section>
 
@@ -129,6 +129,17 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+          <div className="reveal-in grid gap-3 sm:grid-cols-2 lg:sticky lg:top-36">
+            <div className="shot relative aspect-[4/5] sm:row-span-2 sm:aspect-auto sm:min-h-[26rem]">
+              <ChartPlate seed={3} icon="engine" />
+            </div>
+            <div className="shot relative aspect-[4/3]">
+              <ChartPlate seed={5} icon="electrical" />
+            </div>
+            <div className="shot relative aspect-[4/3]">
+              <ChartPlate seed={8} icon="diagnostics" />
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -151,7 +162,10 @@ export default function HomePage() {
       </Section>
 
       <Section tone="soft">
-        <div className="max-w-3xl">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="shot relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
+            <ChartPlate seed={11} icon="maintenance" />
+          </div>
           <div className="reveal-in flex flex-col justify-center py-2">
             <SectionHeading
               eyebrow="Why Doctor Yachts"

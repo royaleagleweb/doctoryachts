@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChartPlate } from "@/components/Nautical";
 import { notFound } from "next/navigation";
 import { AnswerBox } from "@/components/AnswerBox";
 import { Button } from "@/components/Button";
@@ -183,6 +184,11 @@ export default async function LocationPage({ params }: PageProps) {
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+            <div className="shot">
+              <div className="shot-img relative aspect-[16/10]">
+                <ChartPlate seed={loc.slug.length} />
+              </div>
+            </div>
             <Card className="p-5">
               <p className="eyebrow">Local corridors</p>
               <ul className="mt-4 space-y-2">

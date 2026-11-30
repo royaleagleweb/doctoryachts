@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ChartPlate } from "@/components/Nautical";
 import { AnswerBox } from "@/components/AnswerBox";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -12,6 +13,7 @@ import { t } from "@/lib/copy";
 import { guides } from "@/lib/guides";
 import type { Locale } from "@/lib/i18n";
 import { locationPath, pathFor, servicePath } from "@/lib/i18n";
+import { imageListKey } from "@/lib/images";
 import { locations } from "@/lib/locations";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import type { Service } from "@/lib/services";
@@ -45,10 +47,15 @@ function TextBand({
 }) {
   return (
     <section className="section-floor border-b border-line">
-      <div className="wrap max-w-3xl py-10 lg:py-14">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h2 className="font-display mt-3 text-navy">{title}</h2>
-        <div className="mt-4 space-y-3 text-base leading-relaxed text-steel">{children}</div>
+      <div className="wrap grid items-center gap-8 py-10 lg:grid-cols-[0.85fr_1.15fr] lg:py-14">
+        <div className="shot relative min-h-[220px] lg:min-h-[300px]">
+          <ChartPlate seed={title.length} />
+        </div>
+        <div>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 className="font-display mt-3 text-navy">{title}</h2>
+          <div className="mt-4 space-y-3 text-base leading-relaxed text-steel">{children}</div>
+        </div>
       </div>
     </section>
   );
@@ -219,7 +226,10 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
       </TextBand>
 
       <section className="border-b border-line bg-navy text-paper">
-        <div className="wrap max-w-3xl py-12">
+        <div className="wrap grid items-center gap-8 py-12 lg:grid-cols-2">
+          <div className="shot relative min-h-[280px]">
+            <ChartPlate seed={service.id.length + 2} icon="diagnostics" />
+          </div>
           <div className="flex flex-col justify-center">
             <p className="eyebrow">{sp.processEyebrow}</p>
             <h2 className="font-display mt-3">{sp.processTitle(service.title)}</h2>
@@ -275,7 +285,10 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
       </TextBand>
 
       <section className="border-b border-line bg-navy-deep">
-        <div className="wrap">
+        <div className="wrap grid items-center gap-0 lg:grid-cols-2">
+          <div className="shot relative min-h-[280px] lg:min-h-[360px]">
+            <ChartPlate seed={service.id.length + 4} icon="engine" />
+          </div>
           <div className="bg-navy px-6 py-12 text-paper sm:px-12 lg:py-16">
             <p className="eyebrow">{sp.diagnoseEyebrow}</p>
             <h2 className="font-display mt-4">{sp.diagnoseTitle}</h2>
@@ -314,6 +327,18 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
               <p className="mt-2 max-w-2xl text-sm text-steel">{sp.galleryBody}</p>
             </div>
             <p className="text-sm text-steel">{sp.galleryMeta}</p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {service.images.map((img, i) => (
+              <figure key={imageListKey(img.src, i)} className="shot relative m-0">
+                <div className="shot-img relative aspect-[4/3]">
+                  <ChartPlate seed={img.src.length + i} icon={service.icon} />
+                </div>
+                <figcaption className="border-t border-line px-3 py-2 text-xs text-steel">
+                  {img.caption ?? img.alt}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChartPlate } from "@/components/Nautical";
 import { AnswerBox } from "@/components/AnswerBox";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -153,9 +154,14 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <p className="border-t border-line py-3 text-sm text-steel">
-              Shop hours · {site.hours} · {site.phone}
-            </p>
+            <div className="shot">
+              <div className="shot-img relative aspect-[4/3]">
+                <ChartPlate seed={7} icon="maintenance" />
+              </div>
+              <div className="border-t border-line px-4 py-3 text-sm text-steel">
+                Shop hours · {site.hours} · {site.phone}
+              </div>
+            </div>
             <Card className="mt-5 p-5">
               <p className="eyebrow">Core services</p>
               <ul className="mt-3 space-y-2">
