@@ -6,6 +6,7 @@ import { CTA } from "@/components/CTA";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { ProfileLinks } from "@/components/ProfileLinks";
 import { ReviewLinks } from "@/components/ReviewLinks";
 import { Section } from "@/components/Section";
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
@@ -90,6 +91,7 @@ export default function SpanishContactPage() {
               <br />
               {site.email}
             </p>
+            <ProfileLinks />
           </Card>
         </div>
       </Section>

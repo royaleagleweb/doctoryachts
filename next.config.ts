@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 function nextConfig(): NextConfig {
   return {
+    async redirects() {
+      return [
+        {
+          source: "/services/:service/:city",
+          destination: "/services/:service",
+          statusCode: 301,
+        },
+      ];
+    },
     // Do not put www/http host redirects here.
     // OpenNext applies next.config redirects at the Worker layer; catch-all /:path*
     // + host/proto rules are unsafe on this runtime (www never hits a Custom Domain

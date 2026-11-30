@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ProfileLinks } from "@/components/ProfileLinks";
 import { ReviewLinks } from "@/components/ReviewLinks";
 import { t } from "@/lib/copy";
 import { localeFromPath, locationPath, pathFor, servicePath } from "@/lib/i18n";
@@ -51,6 +52,7 @@ export function Footer() {
               {site.email}
             </a>
           </address>
+          <ProfileLinks />
         </div>
 
         <div className="md:col-span-3">

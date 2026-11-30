@@ -32,11 +32,10 @@ export const site = {
   latitude: 26.09618,
   longitude: -80.16515,
   /**
-   * LocalBusiness.hasMap. Google Maps search for the street address.
+   * LocalBusiness.hasMap. Google Maps share link for the Fort Lauderdale shop.
    * The Business Profile share link stays in profiles.google (sameAs).
    */
-  hasMap:
-    "https://www.google.com/maps/search/?api=1&query=2029+SW+20th+St%2C+Fort+Lauderdale%2C+FL+33315",
+  hasMap: "https://maps.app.goo.gl/ju2JpRX8RPKPBKZF6",
   serviceArea: `${primaryMarket} — ${cityListText}`,
   region: primaryMarket,
   hours: "Mon–Sat · 7:00 AM – 6:00 PM",
@@ -45,7 +44,7 @@ export const site = {
   freeEstimates: true,
   /** Set real profile URLs when ready; empty = hidden in UI */
   social: {
-    instagram: "",
+    instagram: "https://www.instagram.com/doctoryachts/",
     facebook: "",
   },
   /** Public profiles used for sameAs + reviews links (do not invent extras) */

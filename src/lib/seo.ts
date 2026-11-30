@@ -124,7 +124,7 @@ export function localBusinessJsonLd(locale: Locale = "en") {
       longitude: site.longitude,
     },
     hasMap: site.hasMap,
-    sameAs: [site.profiles.yelp, site.profiles.google],
+    sameAs: [site.profiles.yelp, site.profiles.google, site.social.instagram, site.hasMap],
     areaServed: locations.map((loc) => ({
       "@type": "City",
       name: loc.name,
@@ -214,6 +214,7 @@ export function serviceJsonLd(input: {
         longitude: site.longitude,
       },
       hasMap: site.hasMap,
+      sameAs: [site.profiles.yelp, site.profiles.google, site.social.instagram, site.hasMap],
     },
     areaServed: locations.map((loc) => loc.name),
     serviceType: input.name,
