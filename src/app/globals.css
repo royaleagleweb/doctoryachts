@@ -1157,6 +1157,19 @@ textarea {
 .site-footer .text-gold {
   color: var(--gold);
 }
+.profile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.profile-links a {
+  color: var(--gold);
+  font-weight: 600;
+}
 .site-footer .text-white {
   color: #fff;
 }

@@ -8,6 +8,7 @@ import { CTA } from "@/components/CTA";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { ProfileLinks } from "@/components/ProfileLinks";
 import { ReviewLinks } from "@/components/ReviewLinks";
 import { Section } from "@/components/Section";
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
@@ -110,6 +111,7 @@ export default function ContactPage() {
                   <dd className="mt-1 text-navy">{site.serviceArea}</dd>
                 </div>
               </dl>
+              <ProfileLinks />
               <p className="mt-6 text-sm text-steel">
                 Also: <Link href="/free-estimate">free estimate</Link> · <Link href="/faq">FAQ</Link>
               </p>

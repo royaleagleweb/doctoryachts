@@ -4,26 +4,32 @@
 ## Core facts
 - Name: Doctor Yachts
 - Tagline: The Mechanic for Boats & Yachts
+- Address: 2029 SW 20th St, Fort Lauderdale, FL 33315
 - Area: Fort Lauderdale, Pompano Beach, Dania Beach, Hollywood, Miami / Miami Beach, Palm Beach County, FL
 - Model: Mobile / dockside when access allows
 - Free estimates: Yes
 - Phone: (954) 770-1910
 - Email: info@doctoryachts.com
-- Hours: Mon–Sat 7:00 AM – 6:00 PM
+- Hours: Mon–Sat 7:00 AM – 6:00 PM (07:00–18:00)
+- Google Maps: https://maps.app.goo.gl/ju2JpRX8RPKPBKZF6
+- Instagram: https://www.instagram.com/doctoryachts/
+- Yelp: https://www.yelp.com/biz/doctor-yachts-fort-lauderdale
 - Site: https://doctoryachts.com
 - Not: a full paint yard, brokerage, or detailing company
 
-## Primary services
-- Marine engine repair (inboard & outboard): /services/marine-engine-repair
-- Outboard motor repair Fort Lauderdale: /services/outboard-motor-repair
+## Primary services (12)
+- Marine engine repair (inboard and outboard): /services/marine-engine-repair
+- Outboard motor repair: /services/outboard-motor-repair
 - Boat electrical repairs: /services/electrical-repairs
 - Cooling system repairs: /services/cooling-system-repairs
 - Boat diagnostics: /services/boat-diagnostics
 - Boat maintenance: /services/boat-maintenance
+- 100-hour service: /services/100-hour-service
+- 300-hour service: /services/300-hour-service
 - Boat plumbing repairs: /services/plumbing-repairs
 - Mobile boat repair / mobile boat mechanic: /services/mobile-boat-repair
 - Monthly maintenance packages: /services/monthly-boat-maintenance
-- Boat upholstery & canvas (bimini tops, enclosures, cushions, covers): /services/boat-upholstery-canvas
+- Upholstery & canvas (bimini tops, enclosures, cushions, covers): /services/boat-upholstery-canvas
 
 ## Cities (local SEO pages)
 - Fort Lauderdale: /locations/fort-lauderdale
@@ -34,10 +40,10 @@
 - Palm Beach County: /locations/palm-beach
 - All areas hub: /locations
 
-## Indexable service & city pages
-Use the 8 service hubs and 6 city pages above. Convenience URLs exist at
-/services/{service-slug}/{city-slug} but they are thin templates (noindex) unless a
-page has unique marina-level copy. Do not treat the full matrix as an indexable sitemap.
+## Indexable service and city pages
+Use the 12 service pages and 6 city pages above. URLs at
+/services/{service-slug}/{city-slug} permanently redirect (301) to the parent
+service page. They are not separate listings.
 
 ## Guides (AEO / question content)
 - Boat won't start checklist: /guides/boat-wont-start-checklist

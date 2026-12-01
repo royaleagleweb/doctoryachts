@@ -366,11 +366,7 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
                 {locations.map((loc) => (
                   <li key={loc.slug}>
                     <Link
-                      href={
-                        locale === "es"
-                          ? locationPath(loc.slug, "es")
-                          : `/services/${enSlug}/${loc.slug}`
-                      }
+                      href={locationPath(loc.slug, locale)}
                       className="text-sm text-navy no-underline hover:text-gold"
                     >
                       {service.title.replace(/\s+Fort Lauderdale$/i, "")} · {loc.name}

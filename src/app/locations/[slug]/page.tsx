@@ -117,7 +117,7 @@ export default async function LocationPage({ params }: PageProps) {
                 {services.map((s) => (
                   <Card key={s.id}>
                     <Link
-                      href={`/services/${s.slug}/${loc.slug}`}
+                      href={`/services/${s.slug}`}
                       className="block p-4 no-underline"
                     >
                       <span className="font-semibold text-navy">

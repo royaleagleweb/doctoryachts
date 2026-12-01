@@ -1,6 +1,15 @@
 import type { Locale } from "./i18n";
 import { site } from "./site";
 
+/** Secondary headings should not repeat a city glued onto the service name. */
+function serviceHeadingName(title: string) {
+  return title.replace(/\s+fort lauderdale$/i, "").trim();
+}
+
+function indefiniteArticle(phrase: string) {
+  return /^[aeiou]/i.test(phrase) ? "an" : "a";
+}
+
 export const chrome = {
   en: {
     nav: {
@@ -60,9 +69,9 @@ export const chrome = {
       estimate: "Get a free estimate",
       call: `Call ${site.phone}`,
       quickLabel: "Quick answer · on the water",
-      quickQuestion: (title: string) => `What is ${title.toLowerCase()}?`,
+      quickQuestion: (title: string) => `What does ${serviceHeadingName(title).toLowerCase()} include?`,
       aboutEyebrow: "On the dock",
-      aboutTitle: (title: string) => `About ${title.toLowerCase()} at Doctor Yachts`,
+      aboutTitle: (title: string) => `About ${serviceHeadingName(title).toLowerCase()} at Doctor Yachts`,
       symptomsEyebrow: "Symptoms",
       symptomsTitle: "Common symptoms we see",
       symptomsLead: "If any of these sound familiar, this service is usually the right place to start:",
@@ -76,9 +85,13 @@ export const chrome = {
       processCaption: "Dockside process",
       processOverlay: "How a visit moves from symptom to discharge",
       processEyebrow: "How we work",
-      processTitle: (title: string) => `How a ${title.toLowerCase()} visit works`,
+      processTitle: (title: string) => {
+        const name = serviceHeadingName(title).toLowerCase();
+        return `How ${indefiniteArticle(name)} ${name} visit works`;
+      },
       areaEyebrow: "Service area",
-      areaTitle: (title: string) => `${title} in Fort Lauderdale & South Florida`,
+      areaTitle: (title: string) =>
+        `${serviceHeadingName(title)} in Fort Lauderdale & South Florida`,
       areaP1: (title: string) =>
         `Owners searching for ${title.toLowerCase()} near Fort Lauderdale, Dania Beach, Hollywood, Miami, and Palm Beach County book Doctor Yachts for diagnostic-first mobile and dockside work. We confirm marina access, review symptoms before arrival, and give free estimates before authorizing major parts.`,
       areaP2a: "Local pages:",
@@ -106,18 +119,19 @@ export const chrome = {
       diagnoseHeat: "overheating",
       diagnoseMobile: "mobile vs shop",
       galleryEyebrow: "Marine gallery",
-      galleryTitle: (title: string) => `${title} — waterside notes`,
+      galleryTitle: (title: string) => `${serviceHeadingName(title)} — waterside notes`,
       galleryBody:
         "Visual atmosphere for this service: engines, docks, systems, and South Florida water. Swap in real job photos anytime for stronger local proof.",
       galleryMeta: "South Florida · salt water",
       bookEyebrow: "Book this week",
-      bookTitle: (title: string) => `Book ${title.toLowerCase()} — we confirm by phone`,
+      bookTitle: (title: string) =>
+        `Book ${serviceHeadingName(title).toLowerCase()} — we confirm by phone`,
       bookBody: `Mobile and dockside when access allows across Fort Lauderdale and nearby South Florida. Share marina, slip, and symptoms. We confirm during ${site.hours}.`,
       byCity: "This service by city",
       allAreas: "All service areas →",
       relatedGuides: "Related guides",
       relatedTitle: "Related marine services",
-      faqTitle: (title: string) => `${title} FAQ`,
+      faqTitle: (title: string) => `${serviceHeadingName(title)} FAQ`,
       mediaCaption: "Marine service",
     },
     forms: {
@@ -282,9 +296,9 @@ export const chrome = {
       estimate: "Pedir presupuesto gratis",
       call: `Llamar ${site.phone}`,
       quickLabel: "Respuesta rápida · en el agua",
-      quickQuestion: (title: string) => `¿Qué es ${title.toLowerCase()}?`,
+      quickQuestion: (title: string) => `¿Qué incluye ${serviceHeadingName(title).toLowerCase()}?`,
       aboutEyebrow: "En el muelle",
-      aboutTitle: (title: string) => `${title} en Doctor Yachts`,
+      aboutTitle: (title: string) => `${serviceHeadingName(title)} en Doctor Yachts`,
       symptomsEyebrow: "Síntomas",
       symptomsTitle: "Síntomas que vemos a menudo",
       symptomsLead: "Si algo de esto le suena, este suele ser el servicio correcto para empezar:",
@@ -298,9 +312,11 @@ export const chrome = {
       processCaption: "Proceso en el muelle",
       processOverlay: "De síntoma a alta, con un plan",
       processEyebrow: "Cómo trabajamos",
-      processTitle: (title: string) => `Cómo es una visita de ${title.toLowerCase()}`,
+      processTitle: (title: string) =>
+        `Cómo es una visita de ${serviceHeadingName(title).toLowerCase()}`,
       areaEyebrow: "Zona de servicio",
-      areaTitle: (title: string) => `${title} en Fort Lauderdale y el sur de la Florida`,
+      areaTitle: (title: string) =>
+        `${serviceHeadingName(title)} en Fort Lauderdale y el sur de la Florida`,
       areaP1: (title: string) =>
         `Dueños que buscan ${title.toLowerCase()} cerca de Fort Lauderdale, Dania Beach, Hollywood, Miami y el condado de Palm Beach reservan Doctor Yachts para trabajo móvil y en el muelle, con diagnóstico primero. Confirmamos el acceso a la marina, repasamos los síntomas antes de llegar y damos presupuesto gratis antes de autorizar piezas mayores.`,
       areaP2a: "Páginas locales:",
@@ -328,18 +344,19 @@ export const chrome = {
       diagnoseHeat: "sobrecalentamiento",
       diagnoseMobile: "móvil vs taller",
       galleryEyebrow: "Galería náutica",
-      galleryTitle: (title: string) => `${title} — notas a orilla de agua`,
+      galleryTitle: (title: string) => `${serviceHeadingName(title)} — notas a orilla de agua`,
       galleryBody:
         "Ambiente visual de este servicio: motores, muelles, sistemas y el agua del sur de la Florida. Puede cambiarse por fotos reales del trabajo cuando las tenga.",
       galleryMeta: "El sur de la Florida · agua salada",
       bookEyebrow: "Reserve esta semana",
-      bookTitle: (title: string) => `Reserve ${title.toLowerCase()} — confirmamos por teléfono`,
+      bookTitle: (title: string) =>
+        `Reserve ${serviceHeadingName(title).toLowerCase()} — confirmamos por teléfono`,
       bookBody: `Móvil y en el muelle cuando el acceso lo permite en Fort Lauderdale y el sur de la Florida. Indique marina, slip y síntomas. Confirmamos en horario ${site.hoursEs}.`,
       byCity: "Este servicio por ciudad",
       allAreas: "Todas las zonas →",
       relatedGuides: "Guías relacionadas",
       relatedTitle: "Otros servicios náuticos",
-      faqTitle: (title: string) => `Preguntas de ${title}`,
+      faqTitle: (title: string) => `Preguntas de ${serviceHeadingName(title)}`,
       mediaCaption: "Servicio náutico",
     },
     forms: {
