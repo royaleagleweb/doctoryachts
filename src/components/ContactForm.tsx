@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/analytics";
 import { useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { t } from "@/lib/copy";
@@ -32,6 +33,7 @@ export function ContactForm() {
       const json = await res.json();
       const delivery = readDelivery(res.ok, json, f.sendFailed);
       if (!delivery.ok) throw new Error(delivery.error);
+      trackLead("contact", locale);
       setStatus("success");
       form.reset();
     } catch (err) {
