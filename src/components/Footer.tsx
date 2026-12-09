@@ -121,6 +121,9 @@ export function Footer() {
             <Link href="/terms" className="no-underline hover:text-white">
               {copy.footer.terms}
             </Link>
+            <Link href={pathFor(locale, "/contact")} className="no-underline hover:text-white">
+              {copy.footer.contact}
+            </Link>
             <Link href="/reviews" className="no-underline hover:text-white">
               {copy.footer.reviews}
             </Link>

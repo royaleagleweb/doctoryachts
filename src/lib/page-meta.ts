@@ -114,7 +114,7 @@ export function fitMetaDescription(description: string): string {
  * copy stays as written.
  */
 export const homeMetaDescription =
-  "Boat repair and maintenance in Fort Lauderdale and South Florida. Mobile dockside engine, electrical, and service. Free estimates — call Doctor Yachts.";
+  "Mobile boat mechanic in Fort Lauderdale. We come to your dock to diagnose and repair engines, outboards, electrical, and cooling. Call or book online.";
 
 export const homeMetaDescriptionEs =
   "Reparación de barcos y mantenimiento de yates en Fort Lauderdale y el sur de la Florida. Mecánico móvil en el muelle. Pida un presupuesto gratis.";
@@ -124,8 +124,6 @@ export const homeMetaDescriptionEs =
  * JSON-LD keeps the existing seoDescription; only the meta tag uses these.
  */
 const META_DESCRIPTION_OVERRIDES: Record<string, string> = {
-  "/services/100-hour-service":
-    "100-hour boat and yacht service in Fort Lauderdale and South Florida. Oil, filters, impeller, zincs, and batteries. Dockside. Request a free estimate.",
   "/services/monthly-boat-maintenance":
     "Monthly boat maintenance in Fort Lauderdale, Miami, and South Florida: engine checks, washdown, and battery and bilge checks. Contact us for a quote.",
   "/es/servicios/reparacion-de-motores-marinos":
@@ -142,8 +140,6 @@ const META_DESCRIPTION_OVERRIDES: Record<string, string> = {
     "Boat engine overheating? Impellers, clogged strainers, and heat exchangers are common causes. Stop running and call for cooling repair in Fort Lauderdale.",
   "/guides/how-often-to-service-a-boat-in-florida":
     "How often to service a boat in Florida: saltwater intervals for oil, impellers, zincs, and batteries. Local Fort Lauderdale advice. Book a dockside visit.",
-  "/locations/palm-beach":
-    "Yacht and boat mechanic in Palm Beach County: engine repair, marine electrical, diagnostics, and dockside maintenance. Free estimates from Doctor Yachts.",
   "/es/ubicaciones/palm-beach":
     "Mecánico de yates y botes en el condado de Palm Beach: motor, eléctrico, diagnóstico y mantenimiento en el muelle. Pida un presupuesto gratis.",
 };

@@ -1,3 +1,11 @@
+export type LocationSection = {
+  heading: string;
+  body: string[];
+  list?: string[];
+  /** Internal links shown under the section as "See also". */
+  links?: { href: string; label: string }[];
+};
+
 export type Location = {
   slug: string;
   name: string;
@@ -10,6 +18,8 @@ export type Location = {
   h1: string;
   intro: string;
   content: string[];
+  /** Optional extra H2 sections with genuinely local detail (English or Spanish overlay). */
+  sections?: LocationSection[];
   neighborhoods: string[];
   marinasNote: string;
   keywords: string[];
@@ -24,18 +34,80 @@ export const locations: Location[] = [
     shortName: "Fort Lauderdale",
     state: "FL",
     region: "Broward County",
-    seoTitle: "Boat Repair | Doctor Yachts | Fort Lauderdale, FL",
+    seoTitle: "Boat & Yacht Repair Fort Lauderdale | Doctor Yachts",
     seoDescription:
-      "Get expert mobile boat repair & maintenance in Fort Lauderdale, FL. Engines, electrical, plumbing & cooling system repairs. Free estimates — Doctor Yachts.",
-    h1: "Boat repair in Fort Lauderdale — dockside, diagnose first",
+      "Mobile boat and yacht mechanic in Fort Lauderdale: engine, outboard, electrical, and cooling repair at your slip. Diagnosis first. Call or request an estimate.",
+    h1: "Boat and yacht repair in Fort Lauderdale — dockside, diagnose first",
     intro:
-      "Doctor Yachts provides boat repair and boat maintenance for Fort Lauderdale and Broward—mobile and dockside marine engine repair, electrical, and systems service.",
+      "Doctor Yachts is a mobile boat and yacht mechanic serving Fort Lauderdale and Broward. We come to your marina or private dock for engine, outboard, electrical, cooling, and maintenance work—diagnosis first, then a clear plan.",
     content: [
-      "Boat owners throughout the Fort Lauderdale, FL area can depend on Doctor Yachts for quality mobile and dockside repairs. From sportfish and center consoles to cabin cruisers and motor yachts, we work where the boat lives whenever access allows.",
-      "We handle marine engine repair (inboard and outboard), boat electrical repairs, cooling system issues, bilge and plumbing systems, and scheduled boat maintenance.",
-      "If you need a trusted boat mechanic in Fort Lauderdale for a no-start at the slip or planned service before a trip, we diagnose first and give free estimates on recommended work.",
-      "Fort Lauderdale is one of the densest boating markets in the U.S.—New River, Intracoastal, Port Everglades–adjacent marinas, and private docks all demand different access logistics. Mobile boat repair here often beats waiting on a tow or yard slot for no-starts, charging faults, and overheating.",
-      "Searchers looking for boat repair Fort Lauderdale, outboard motor repair, or a mobile boat mechanic near Las Olas and East Fort Lauderdale get a diagnose-first independent mechanic—not a brokerage or detailing package upsell.",
+      "Fort Lauderdale owners call us when the boat is at the slip and something is wrong—it won’t start, it runs hot, the batteries keep dying, a bilge pump won’t shut off—or when 100-hour or annual service is due. We work on center consoles, sportfish, cabin cruisers, and motor yachts where they live, whenever dock access allows.",
+      "Every visit starts with diagnosis. You get plain findings and an estimate for recommended work before major parts or labor are authorized, plus notes you can keep for the next trip, survey, or yard visit.",
+      "Fort Lauderdale is one of the densest boating markets in the country, and access is different at every dock: river slips with bridge timing, Intracoastal docks behind gates, private docks at the end of a long driveway. Mobile repair often beats waiting on a tow or a yard slot for no-starts, charging faults, and overheating. When a job really does need a haul-out or a shop, we say so early.",
+    ],
+    sections: [
+      {
+        heading: "Where we work in Fort Lauderdale",
+        body: [
+          "We routinely work dockside in these areas when access allows:",
+        ],
+        list: [
+          "New River and Las Olas: river slips and downtown-area docks, where bridge timing and tie-up space matter",
+          "Intracoastal Waterway: Harbor Beach, Rio Vista, and East Fort Lauderdale docks",
+          "Port Everglades–adjacent marinas",
+          "Private docks across Broward",
+          "South along the coast: Dania Beach, Hollywood, and Hallandale-border docks",
+        ],
+        links: [
+          { href: "/locations/dania-beach", label: "Boat repair in Dania Beach" },
+          { href: "/locations/hollywood-fl", label: "Boat repair in Hollywood" },
+          { href: "/locations/miami", label: "Boat repair in Miami" },
+        ],
+      },
+      {
+        heading: "Mobile repair or a yard? Honest triage",
+        body: [
+          "Starting at the dock saves towing and yard minimums for no-starts, dead batteries, charging faults, impeller and cooling jobs, bilge pumps, and routine service. Bottom work, major running gear, structural fiberglass, and long tear-downs belong in a yard, and we will tell you that on the first visit rather than the third.",
+          "If the boat is flooding or there is a fire risk, call emergency services first. That is not a mechanic appointment.",
+        ],
+        links: [
+          { href: "/services/mobile-boat-repair", label: "Mobile boat repair" },
+          { href: "/guides/emergency-boat-repair-fort-lauderdale", label: "Emergency boat repair guide" },
+          { href: "/guides/mobile-boat-repair-vs-shop", label: "Mobile repair vs shop" },
+        ],
+      },
+      {
+        heading: "Outboards, inboards, and scheduled service",
+        body: [
+          "Outboards on center consoles and fishing boats, and inboard or sterndrive gas and diesel engines on cruisers and yachts, are everyday work here. Scheduled service is part of it: 100-hour and annual saltwater service before the season or a trip, and the heavier 300-hour inspection when the hours call for it.",
+        ],
+        links: [
+          { href: "/services/outboard-motor-repair", label: "Outboard motor repair" },
+          { href: "/services/marine-engine-repair", label: "Marine engine repair" },
+          { href: "/services/100-hour-service", label: "100 hour boat service" },
+          { href: "/services/300-hour-service", label: "300-hour service" },
+          { href: "/services/boat-maintenance", label: "Boat maintenance" },
+        ],
+      },
+      {
+        heading: "What to have ready when you call",
+        body: [
+          "A few details let us confirm a visit and bring the right parts the first time:",
+        ],
+        list: [
+          "Marina name, slip number, gate or security instructions, and parking",
+          "Boat type and engine make, model, and hours if you know them",
+          "What the boat does, and when it happens (cold start, hot restart, at cruise)",
+          "Photos or a short video of the problem or the hour meter",
+          "The days that work for you",
+        ],
+        links: [
+          { href: "/book", label: "Book a visit" },
+          { href: "/free-estimate", label: "Request an estimate" },
+          { href: "/about", label: "About Doctor Yachts" },
+          { href: "/", label: "Doctor Yachts home" },
+        ],
+      },
     ],
     neighborhoods: [
       "Las Olas / New River",
@@ -51,9 +123,9 @@ export const locations: Location[] = [
       "We routinely work dockside at Fort Lauderdale and Broward marinas and private docks when access allows—including New River, Intracoastal, and Port Everglades–adjacent marinas. Share your marina, slip, and gate details when you book.",
     keywords: [
       "boat repair Fort Lauderdale",
+      "yacht repair Fort Lauderdale",
       "boat mechanic Fort Lauderdale",
       "mobile boat mechanic Fort Lauderdale",
-      "yacht repair Fort Lauderdale",
       "outboard motor repair Fort Lauderdale",
       "marine engine repair Fort Lauderdale",
       "dockside boat repair Fort Lauderdale",
@@ -68,19 +140,39 @@ export const locations: Location[] = [
           "Yes. When access allows, we perform Fort Lauderdale dockside and marina service for engines, electrical, diagnostics, and maintenance—so many jobs don’t require a haul-out.",
       },
       {
+        question: "Do you repair yachts as well as smaller boats in Fort Lauderdale?",
+        answer:
+          "Yes. We service recreational boats and yachts—center consoles, sportfish, cabin cruisers, and motor yachts—matched to systems complexity and dock access. If a job needs a yard or a haul-out, we tell you early.",
+      },
+      {
         question: "What areas near Fort Lauderdale do you cover?",
         answer:
           "We serve Fort Lauderdale and greater Broward, including nearby marina corridors such as Dania Beach, Hollywood, and Hallandale. Ask when booking if you’re unsure about access.",
       },
       {
-        question: "Do you offer free estimates for Fort Lauderdale boat repair?",
-        answer:
-          "Yes. After we understand symptoms and location, we provide free estimates for recommended work before you authorize major parts and labor.",
-      },
-      {
         question: "Can you do emergency boat repair in Fort Lauderdale?",
         answer:
           "We triage urgent no-starts, overheating, and safety-critical issues when capacity allows. Call for the fastest response; book online for planned work.",
+      },
+      {
+        question: "Do you work on outboards in Fort Lauderdale?",
+        answer:
+          "Yes. No-starts, overheating, power loss, charging faults, and interval service on outboards are common calls, and many are done at the dock when access and parts allow.",
+      },
+      {
+        question: "Can you do 100-hour service at my Fort Lauderdale dock?",
+        answer:
+          "Usually yes. Oil and filters, gear lube, impeller and cooling checks, zincs, belts, and batteries can be done dockside when the boat is floating and accessible.",
+      },
+      {
+        question: "What should I have ready when I call a boat mechanic in Fort Lauderdale?",
+        answer:
+          "The marina and slip (or private dock address), gate and parking notes, the boat type and engine make and hours if you know them, and what the boat does. Photos or a short video help.",
+      },
+      {
+        question: "How do estimates work for Fort Lauderdale boat repair?",
+        answer:
+          "After we understand the symptoms and location, we give you an estimate for recommended work before you authorize major parts and labor. Call or use the estimate form to start.",
       },
     ],
   },
@@ -142,17 +234,38 @@ export const locations: Location[] = [
     shortName: "Miami",
     state: "FL",
     region: "Miami-Dade County",
-    seoTitle: "Boat Repair | Doctor Yachts | Miami & Miami Beach, FL",
+    seoTitle: "Boat Mechanic Miami & Miami Beach | Doctor Yachts",
     seoDescription:
-      "Get expert boat repair in Miami & Miami Beach, FL. Mobile engine, electrical & maintenance service. Free estimates — Doctor Yachts.",
+      "Mobile boat mechanic for Miami and Miami Beach: engine, electrical, and maintenance service at your dock, scheduled ahead. Call or request an estimate.",
     h1: "Boat repair and mobile marine service in Miami & Miami Beach",
     intro:
       "From Miami Beach to Biscayne Bay and Miami marinas, Doctor Yachts delivers specialist boat repair and yacht mechanic service—engines, electrical systems, diagnostics, and maintenance with dockside discipline.",
     content: [
       "Miami boat owners need fast, competent marine repair: salt exposure, year-round use, and complex electrical loads on modern center consoles and yachts. Doctor Yachts is the mechanic-focused alternative to waitlists and guesswork.",
-      "Searchers looking for boat repair Miami, a Miami boat mechanic, or yacht service near Miami Beach get diagnostic-first work: no-start diagnosis, overheating, charging faults, generator issues, bilge reliability, and seasonal maintenance.",
+      "Miami and Miami Beach owners get diagnostic-first work: no-start diagnosis, overheating, charging faults, generator issues, bilge reliability, and seasonal maintenance.",
       "We coordinate marina and private dock access across Miami-Dade when the job allows. Priority response is available for safety-critical and no-start situations subject to schedule.",
       "From Biscayne Bay to Miami Beach and north toward Aventura, access rules vary by property. Include marina name, slip, parking, and security notes when you book so mobile service can confirm the visit without delay.",
+    ],
+    sections: [
+      {
+        heading: "How a Miami boat mechanic visit works",
+        body: [
+          "Miami and Miami Beach visits are scheduled in advance, with access details confirmed before we head to the boat. For a no-start, call and we will tell you honestly how soon we can reach it. If a job needs a yard or a haul-out, we say so up front.",
+          "Send these when you book so the visit can be confirmed quickly:",
+        ],
+        list: [
+          "Marina name, slip number, and any gate, security, or parking instructions",
+          "Boat type and engine make, model, and hours if you know them",
+          "What the boat does and when it happens",
+          "Photos or a short video of the problem",
+        ],
+        links: [
+          { href: "/book", label: "Book a visit" },
+          { href: "/services/mobile-boat-repair", label: "Mobile boat repair" },
+          { href: "/services/marine-engine-repair", label: "Marine engine repair" },
+          { href: "/locations/fort-lauderdale", label: "Boat repair in Fort Lauderdale" },
+        ],
+      },
     ],
     neighborhoods: [
       "Miami Beach",
@@ -186,6 +299,11 @@ export const locations: Location[] = [
           "Yes. Miami Beach and nearby Biscayne Bay docks are part of our South Florida coverage. Share location details when you book for the fastest confirmation.",
       },
       {
+        question: "Do you have a boat mechanic who comes to Miami, or do I bring the boat to Fort Lauderdale?",
+        answer:
+          "We come to the boat. Miami and Miami Beach visits are scheduled in advance once marina or dock access is confirmed, so call or book with the marina, slip, and symptoms.",
+      },
+      {
         question: "Do you repair both boats and yachts in Miami?",
         answer:
           "Yes. We service recreational boats and yachts—center consoles through motor yachts—matched to systems complexity and dock access.",
@@ -198,9 +316,9 @@ export const locations: Location[] = [
     shortName: "Palm Beach",
     state: "FL",
     region: "Palm Beach County",
-    seoTitle: "Yacht & Boat Mechanic Palm Beach FL",
+    seoTitle: "Yacht & Boat Mechanic Palm Beach County | Doctor Yachts",
     seoDescription:
-      "Yacht and boat mechanic service in Palm Beach County—engine repair, marine electrical, diagnostics, and dockside maintenance for West Palm Beach, Palm Beach, and nearby marinas.",
+      "Yacht and boat mechanic for Palm Beach County: engine repair, marine electrical, diagnostics, and dockside maintenance, scheduled ahead. Request an estimate.",
     h1: "Yacht & boat mechanic in Palm Beach County, FL",
     intro:
       "Doctor Yachts serves Palm Beach, West Palm Beach, and Palm Beach County with precision marine mechanics—yacht engine repair, boat maintenance, electrical systems, and dockside service.",
@@ -247,9 +365,9 @@ export const locations: Location[] = [
     shortName: "Dania Beach",
     state: "FL",
     region: "Broward County",
-    seoTitle: "Boat Repair Dania Beach FL | Doctor Yachts",
+    seoTitle: "Dania Beach Boat Repair | Mobile Mechanic | Doctor Yachts",
     seoDescription:
-      "Boat repair in Dania Beach, FL—mobile and dockside marine engine, electrical, and maintenance near Fort Lauderdale. Free estimates — Doctor Yachts.",
+      "Mobile boat mechanic for Dania Beach, FL: engine, outboard, electrical, and maintenance at your dock, minutes from Fort Lauderdale. Call or request an estimate.",
     h1: "Boat repair in Dania Beach, FL",
     intro:
       "Doctor Yachts provides boat repair and mobile mechanic service for Dania Beach marinas and docks—minutes from Fort Lauderdale’s service corridor.",
@@ -296,9 +414,9 @@ export const locations: Location[] = [
     shortName: "Hollywood",
     state: "FL",
     region: "Broward County",
-    seoTitle: "Boat Repair Hollywood FL | Doctor Yachts",
+    seoTitle: "Hollywood FL Boat Repair | Mobile Mechanic | Doctor Yachts",
     seoDescription:
-      "Boat repair in Hollywood, FL—mobile dockside mechanic for engines, electrical, and maintenance. Free estimates — Doctor Yachts.",
+      "Mobile boat mechanic for Hollywood, FL: engine, electrical, and maintenance at your dock, including Hallandale-border marinas. Call or request an estimate.",
     h1: "Boat repair in Hollywood, Florida",
     intro:
       "Mobile boat repair and dockside mechanic service for Hollywood, FL owners—engines, electrical, and maintenance without always towing first.",

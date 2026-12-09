@@ -140,7 +140,9 @@ export default function SpanishHomePage() {
                 <Link href={servicePath("cooling-system-repairs", "es")}>enfriamiento</Link>,{" "}
                 <Link href={servicePath("100-hour-service", "es")}>servicio 100 horas</Link>,{" "}
                 <Link href={servicePath("300-hour-service", "es")}>servicio 300 horas</Link>,{" "}
-                <Link href={servicePath("boat-maintenance", "es")}>mantenimiento de yates</Link>. Llame al{" "}
+                <Link href={servicePath("boat-maintenance", "es")}>mantenimiento de yates</Link>,{" "}
+                <Link href={servicePath("monthly-boat-maintenance", "es")}>mantenimiento mensual</Link>,{" "}
+                <Link href={servicePath("boat-upholstery-canvas", "es")}>tapicería y lona</Link>. Llame al{" "}
                 <a href={site.phoneHref}>{site.phone}</a> o <Link href="/es/reservar">reserve una visita</Link>.
               </p>
             </div>

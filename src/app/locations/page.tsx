@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = buildMetadata({
   title: "Boat Repair Near Me | Fort Lauderdale & South Florida",
   description:
-    "Boat repair service areas: Fort Lauderdale, Dania Beach, Hollywood, Miami & Palm Beach. Mobile dockside mechanic. Free estimates — Doctor Yachts.",
+    "Mobile boat mechanic serving Fort Lauderdale, Dania Beach, Hollywood, Miami, and Palm Beach. Pick your area for coverage details. Call or request an estimate.",
   path: "/locations",
   keywords: [
     "boat repair near me Fort Lauderdale",

@@ -23,6 +23,11 @@ export type Service = {
   /** SEO-friendly URL slug under /services/[slug] */
   slug: string;
   title: string;
+  /**
+   * Optional on-page H1 (English only). Falls back to `title`. Lets the H1 carry
+   * the location without changing breadcrumbs, cards, or schema names.
+   */
+  h1?: string;
   summary: string;
   description: string;
   /** Opening paragraphs (long-form) */
@@ -153,9 +158,9 @@ export const services: Service[] = [
     icon: "engine",
     quickAnswer:
       "Marine engine repair covers inboard and outboard no-starts, overheating, power loss, and generator issues. Doctor Yachts diagnoses first in Fort Lauderdale and South Florida, then repairs with dockside service when access allows. Free estimates before major parts work.",
-    seoTitle: "Marine Engine Repair, Inboard & Outboard | Fort Lauderdale",
+    seoTitle: "Marine Engine Repair Fort Lauderdale | Doctor Yachts",
     seoDescription:
-      "Expert inboard & outboard marine engine repair in Fort Lauderdale & South Florida. Diagnose-first dockside service. Free estimates — Doctor Yachts.",
+      "Boat engine won’t start or runs hot? Mobile inboard, sterndrive, and outboard engine repair at your Fort Lauderdale dock. Diagnosis first. Request an estimate.",
     keywords: [
       "marine engine repair Fort Lauderdale",
       "inboard engine repair Fort Lauderdale",
@@ -304,9 +309,9 @@ export const services: Service[] = [
     icon: "electrical",
     quickAnswer:
       "Boat electrical repairs fix dead batteries, weak charging, shore power trips, and intermittent wiring faults. We test the full path—batteries, chargers, alternators, and grounds—across Fort Lauderdale and South Florida docks. Free estimates after diagnosis.",
-    seoTitle: "Boat Electrical Repairs Fort Lauderdale | Doctor Yachts",
+    seoTitle: "Boat Electrical Repair Fort Lauderdale | Doctor Yachts",
     seoDescription:
-      "Expert boat electrical repairs in Fort Lauderdale & South Florida. Batteries, charging, shore power, grounds. Free estimates — Doctor Yachts.",
+      "Dead batteries, charging faults, shore power or ground problems? Mobile boat electrical repair at your Fort Lauderdale dock. Request an estimate.",
     keywords: [
       "boat electrical repairs Fort Lauderdale",
       "boat electrical repairs South Florida",
@@ -798,11 +803,12 @@ export const services: Service[] = [
     id: "hour-100",
     slug: "100-hour-service",
     title: "100-Hour Service",
+    h1: "100 Hour Boat Service in Fort Lauderdale",
     summary: "Manufacturer-interval dockside service around 100 hours or annual saltwater use.",
     description:
       "100-hour boat and yacht service in Fort Lauderdale and South Florida: oil and filters, gear lube, impeller and cooling check, zincs, belts, batteries, fluids, and a service log. The visit that prevents Saturday no-starts.",
     content: [
-      "Most manufacturer manuals put a serious service around 100 hours—or once a year if you run fewer hours in saltwater. Doctor Yachts provides 100-hour service at the dock in Fort Lauderdale and across South Florida when access allows. This is scheduled marine maintenance, not a parts dump: we follow the interval, inspect what salt and heat actually punish, and tell you what can wait.",
+      "Most manufacturer manuals put a serious service around 100 hours—or once a year if you run fewer hours in saltwater. Doctor Yachts provides 100 hour boat service for outboard, inboard, and sterndrive engines at the dock in Fort Lauderdale and across South Florida when access allows. This is scheduled marine maintenance, not a parts dump: we follow the interval, inspect what salt and heat actually punish, and tell you what can wait.",
       "A typical 100-hour visit covers engine oil and filters, gear lube where the drive or lower unit calls for it, impeller and cooling-path checks, zincs, belts, batteries and charging, fluid levels, and function tests you can keep in a service log. Sitting between weekends still ages fuel, batteries, and impellers—so “low hours” is not a free pass in Florida.",
       "Think of 100-hour service as the visit that prevents Saturday no-starts. Diagnose first. If we find a fault that is not interval work—weak charging, restricted cooling, a safety circuit—we say so and give a free estimate before major parts. Book the 100-hour service, or start with a free estimate if you are not sure the hours or last service date.",
     ],
@@ -822,6 +828,20 @@ export const services: Service[] = [
           "Battery load and charging health",
           "Function tests — bilge, kill circuits, basic running quality",
           "Written service log for your records",
+        ],
+      },
+      {
+        heading: "100 hour outboard service vs inboard and sterndrive",
+        body: [
+          "A 100 hour outboard service centers on the lower unit and the cooling system: gear-case lube, water-pump impeller inspection or replacement planning, fuel filter and water-separator checks, anodes, and the cowling-side items the manufacturer calls for. Twin and triple outboards get the same checks motor by motor, so one tired impeller does not hide behind a healthy one.",
+          "Inboards and sterndrives add engine oil and filter changes, drive or transmission lube, raw-water impeller and belt checks, and accessible hoses and clamps. In both cases the scope follows your manual and how the boat is used, and we tell you what is due now versus what can wait.",
+        ],
+      },
+      {
+        heading: "What to have ready when you book",
+        body: [
+          "Send the engine make, model, and count, the hours on the meter (a photo works), and the date of the last oil, impeller, and zinc work if you know it. Add the marina or dock, the slip number, and any gate or parking notes. With that we can plan the parts and confirm a dockside visit without a back-and-forth.",
+          "No service records on a used boat? Treat it as overdue and start here. The service log we leave you becomes the baseline for the next interval.",
         ],
       },
       {
@@ -893,12 +913,14 @@ export const services: Service[] = [
     icon: "maintenance",
     quickAnswer:
       "100-hour service is manufacturer-interval dockside maintenance—oil and filters, gear lube, impeller and cooling checks, zincs, belts, batteries, and a service log. Doctor Yachts does this visit in Fort Lauderdale and South Florida to prevent Saturday no-starts. Diagnose first. Free estimates.",
-    seoTitle: "100-Hour Boat Service Fort Lauderdale | Doctor Yachts",
+    seoTitle: "100 Hour Boat Service Fort Lauderdale | Doctor Yachts",
     seoDescription:
-      "100-hour boat & yacht service in Fort Lauderdale & South Florida. Oil, filters, impeller, zincs, batteries. Dockside interval service. Free estimates — Doctor Yachts.",
+      "100 hour boat service at your Fort Lauderdale dock: oil, filters, gear lube, impeller, zincs, belts, batteries. Outboard or inboard. Request an estimate.",
     keywords: [
+      "100 hour boat service",
       "100 hour service boat",
       "100 hour boat service Fort Lauderdale",
+      "100 hour outboard service Fort Lauderdale",
       "100 hour outboard service",
       "annual boat service South Florida",
       "servicio 100 horas",
@@ -938,6 +960,16 @@ export const services: Service[] = [
         question: "Do you give a free estimate before extra parts?",
         answer:
           "Yes. Interval items are planned up front. Anything we find that is not routine gets a free estimate before you authorize major parts and labor.",
+      },
+      {
+        question: "How long does a 100 hour boat service take?",
+        answer:
+          "Most dockside 100-hour visits run about 2–5 hours, depending on how many engines you have and how easy they are to reach. Twin engines and tight engine rooms take longer. We confirm timing when you book.",
+      },
+      {
+        question: "How much does a 100 hour boat service cost?",
+        answer:
+          "It depends on the engine type and count, oil and filter capacity, and whether the impeller or lower-unit lube is due. We do not publish a flat price. Send the engine make, model, and hours and request an estimate.",
       },
     ],
   },
@@ -1237,11 +1269,12 @@ export const services: Service[] = [
     id: "emergency",
     slug: "mobile-boat-repair",
     title: "Mobile Boat Repair",
+    h1: "Mobile Boat Repair in Fort Lauderdale: Dockside & Emergency Service",
     summary: "On-site and dockside boat repair—we'll diagnose your boat problems on the spot.",
     description:
-      "Mobile boat mechanic and dockside service in Fort Lauderdale, FL and surrounding areas. Engines, electrical, cooling, plumbing systems—often without a tow first.",
+      "Mobile boat repair and dockside service in Fort Lauderdale, FL and surrounding areas. Engines, electrical, cooling, plumbing systems—often without a tow first.",
     content: [
-      "Looking for a mobile boat mechanic in Fort Lauderdale? Doctor Yachts provides on-site boat repair at marinas and private docks in Fort Lauderdale, Dania Beach, Hollywood, and nearby South Florida—when access and marina rules allow. Mobile repair means diagnosis and many repairs where the boat already lives.",
+      "Looking for mobile boat repair in Fort Lauderdale? Doctor Yachts provides on-site boat repair at marinas and private docks in Fort Lauderdale, Dania Beach, Hollywood, and nearby South Florida—when access and marina rules allow. Mobile repair means diagnosis and many repairs where the boat already lives.",
       "We handle engines, electrical, cooling, bilge/pumps, and related systems. Priority slots for emergency boat repair—no-start, overheating, and safety-critical issues—when the schedule allows. Bridge schedules, marina gates, and tow wait times make dockside service the practical first move for many Broward owners.",
       "Share parking, gate codes, and slip numbers when you book so the tech arrives ready—not waiting on access. Free estimates on recommended work. Request online or call for urgent triage.",
     ],
@@ -1330,9 +1363,9 @@ export const services: Service[] = [
     icon: "emergency",
     quickAnswer:
       "A mobile boat mechanic in Fort Lauderdale comes to your marina or dock for no-starts, electrical faults, cooling issues, and maintenance—often without a tow. Doctor Yachts also covers nearby Broward and South Florida. Free estimates. Priority for emergencies when available.",
-    seoTitle: "Mobile Boat Mechanic Fort Lauderdale | Dockside Boat Repair",
+    seoTitle: "Mobile Boat Repair, Dockside & Emergency | Fort Lauderdale",
     seoDescription:
-      "Mobile boat mechanic in Fort Lauderdale & South Florida. Dockside engine, electrical & emergency repair. Free estimates — Doctor Yachts.",
+      "Mobile boat repair at your slip in Fort Lauderdale: no-starts, overheating, electrical and bilge faults. Call for urgent triage or request an estimate.",
     keywords: [
       "mobile boat mechanic Fort Lauderdale",
       "mobile boat repair Fort Lauderdale",
@@ -1375,17 +1408,28 @@ export const services: Service[] = [
         answer:
           "Yes, when access and HOA/marina rules allow. Share gate codes and parking notes when you book.",
       },
+      {
+        question: "Is there mobile boat repair near me in Fort Lauderdale?",
+        answer:
+          "Yes. We come to marinas and private docks in Fort Lauderdale, Dania Beach, and Hollywood as routine coverage, and we schedule Miami and Palm Beach County visits ahead once access is confirmed. Give us the marina, slip, and symptom when you call.",
+      },
+      {
+        question: "How fast can a mobile boat mechanic reach my boat?",
+        answer:
+          "It depends on the schedule. No-starts and safety-critical problems get priority when capacity allows, so call for the fastest triage. Booked visits are confirmed by phone during shop hours, Monday to Saturday, 7 AM to 6 PM.",
+      },
     ],
   },
   {
     id: "outboard",
     slug: "outboard-motor-repair",
     title: "Outboard Motor Repair Fort Lauderdale",
+    h1: "Outboard Motor Repair in Fort Lauderdale",
     summary: "Outboard motor repair and service—diagnostics, maintenance, and dockside fixes.",
     description:
       "Outboard motor repair in Fort Lauderdale, FL: no-starts, overheating, power loss, 100-hour service, and mobile outboard repair for center consoles and fishing boats when access allows.",
     content: [
-      "Outboard motor repair Fort Lauderdale searches are packed with dealer and mobile shops for a reason—center consoles and fishing boats live on outboards. Doctor Yachts provides diagnostic-first outboard repair and maintenance for owners who want clarity before parts and honest guidance before anyone mentions a repower you may not need.",
+      "Center consoles and fishing boats in Fort Lauderdale live on outboards, and when one won’t start or runs hot the weekend is at stake. Doctor Yachts is a mobile outboard mechanic that diagnoses first and repairs at your dock, with honest guidance before anyone mentions a repower you may not need.",
       "We service common no-start, overheating (including weak telltale/pee stream), rough running, power loss, and charging-related outboard issues. Routine outboard service and 100-hour style maintenance keep you out of emergency mode. Many jobs are completed as mobile boat repair at Fort Lauderdale and South Florida docks.",
       "Popular platforms include common Mercury and Yamaha applications. For brand warranty work, a factory dealer may be required—we’ll tell you if that’s the better path. Free estimates after we understand the symptoms and motor family.",
     ],
@@ -1411,6 +1455,12 @@ export const services: Service[] = [
         body: [
           "Dealers are the right path for many warranty and brand-program jobs. Independent mobile service is often faster for out-of-warranty no-starts, cooling issues, and maintenance when you need the boat for the weekend and the boat already sits at a working dock.",
           "We focus on root cause and repair—not upselling a repower by default. If the motor is truly at end of life, we say so with reasons you can verify.",
+        ],
+      },
+      {
+        heading: "Where we repair outboards",
+        body: [
+          "We repair outboards dockside at Fort Lauderdale marinas and private docks, and Dania Beach, Hollywood, and Lighthouse Point are routine Broward coverage. Miami and Palm Beach County visits are scheduled ahead once access is confirmed. If the motor has to come off for bench work, we tell you before the job starts.",
         ],
       },
       {
@@ -1477,13 +1527,14 @@ export const services: Service[] = [
       "Outboard motor repair in Fort Lauderdale covers no-starts, overheating, power loss, and scheduled service. Doctor Yachts diagnoses first and often works dockside so you avoid unnecessary towing. Free estimates. Also serves nearby Broward and South Florida.",
     seoTitle: "Outboard Motor Repair Fort Lauderdale | Doctor Yachts",
     seoDescription:
-      "Outboard motor repair Fort Lauderdale—no-starts, overheating, 100-hour service. Diagnostic-first mobile mechanic. Free estimates — Doctor Yachts.",
+      "Outboard won’t start or runs hot? Mobile outboard repair at your Fort Lauderdale dock: no-starts, overheating, power loss, 100 hour service. Get an estimate.",
     keywords: [
       "outboard motor repair Fort Lauderdale",
       "outboard repair Fort Lauderdale",
       "outboard service Fort Lauderdale",
       "Mercury outboard service Fort Lauderdale",
       "Yamaha outboard service Fort Lauderdale",
+      "outboard mechanic Fort Lauderdale",
       "boat motor repair Fort Lauderdale",
     ],
     images: [
@@ -1514,6 +1565,16 @@ export const services: Service[] = [
         question: "Do you do 100-hour outboard service?",
         answer:
           "Yes. We support interval and seasonal outboard maintenance—oil/filters where applicable, gear lube, impeller inspection, and system checks based on manufacturer guidance and how you use the boat.",
+      },
+      {
+        question: "Does my outboard need repair or just service?",
+        answer:
+          "If it starts and runs well and the hours or calendar say it is due, it needs interval service. If it won’t start, overheats, loses power, or throws alarms, it needs diagnosis first. When you call, describe what the motor does and we will point you to the right visit.",
+      },
+      {
+        question: "Do you repair outboards outside Fort Lauderdale?",
+        answer:
+          "Yes. Dania Beach, Hollywood, and Lighthouse Point are routine. Miami and Palm Beach County are scheduled in advance with access details confirmed. Call with the marina and the symptom.",
       },
       {
         question: "Should I repower or repair?",
