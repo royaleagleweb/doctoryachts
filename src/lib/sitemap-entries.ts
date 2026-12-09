@@ -30,11 +30,13 @@ const BASE = (process.env.NEXT_PUBLIC_SITE_URL || "https://doctoryachts.com").re
   "",
 );
 
+const CHANGED = "2026-12-09";
+
 /** Content lastmod dates — not build time. Update when the page copy actually changes. */
 const LASTMOD = {
-  home: "2026-08-21",
-  services: "2026-08-21",
-  locations: "2026-08-21",
+  home: CHANGED,
+  services: CHANGED,
+  locations: CHANGED,
   guides: "2026-08-06",
   faq: "2026-08-21",
   freeEstimate: "2026-08-21",
@@ -48,6 +50,29 @@ const LASTMOD = {
   service: "2026-08-21",
   location: "2026-08-21",
 } as const;
+
+/**
+ * Per-URL lastmod overrides for pages whose copy, title, or internal links
+ * really changed in the 2026-12 GSC fix pass. Everything else keeps the
+ * section-wide date above. Keys are English slugs.
+ */
+const SERVICE_LASTMOD: Record<string, string> = {
+  "marine-engine-repair": CHANGED,
+  "electrical-repairs": CHANGED,
+  "mobile-boat-repair": CHANGED,
+  "outboard-motor-repair": CHANGED,
+  "100-hour-service": CHANGED,
+  "boat-maintenance": CHANGED,
+  "monthly-boat-maintenance": CHANGED,
+  "boat-upholstery-canvas": CHANGED,
+};
+const LOCATION_LASTMOD: Record<string, string> = {
+  "fort-lauderdale": CHANGED,
+  miami: CHANGED,
+  "palm-beach": CHANGED,
+  "dania-beach": CHANGED,
+  "hollywood-fl": CHANGED,
+};
 
 const SERVICE_PAIRS = [
   ["marine-engine-repair", "reparacion-de-motores-marinos"],
@@ -159,11 +184,11 @@ export function getSitemapEntries(): SitemapEntry[] {
   const enOnly = EN_ONLY.map((r) => solo(r.path, r.iso, r.freq, r.priority));
 
   const serviceRoutes = SERVICE_PAIRS.flatMap(([en, es]) =>
-    pair(`/services/${en}`, `/es/servicios/${es}`, LASTMOD.service, "monthly", 0.9),
+    pair(`/services/${en}`, `/es/servicios/${es}`, SERVICE_LASTMOD[en] ?? LASTMOD.service, "monthly", 0.9),
   );
 
   const locationRoutes = LOCATION_SLUGS.flatMap((slug) =>
-    pair(`/locations/${slug}`, `/es/ubicaciones/${slug}`, LASTMOD.location, "monthly", 0.92),
+    pair(`/locations/${slug}`, `/es/ubicaciones/${slug}`, LOCATION_LASTMOD[slug] ?? LASTMOD.location, "monthly", 0.92),
   );
 
   const guideRoutes = GUIDES.map((g) => solo(`/guides/${g.slug}`, g.updated, "monthly", 0.88));

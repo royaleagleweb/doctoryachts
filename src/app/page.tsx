@@ -115,13 +115,13 @@ export default function HomePage() {
               <h2 className="font-display">Boat mechanic service for Fort Lauderdale</h2>
               <p className="mt-4 text-steel">
                 <Link href="/locations/fort-lauderdale">Fort Lauderdale boat repair</Link>,{" "}
-                <Link href="/services/mobile-boat-repair">mobile mechanic</Link>,{" "}
+                <Link href="/services/mobile-boat-repair">mobile boat repair</Link>,{" "}
                 <Link href="/services/marine-engine-repair">engines</Link>,{" "}
                 <Link href="/services/outboard-motor-repair">outboards</Link>,{" "}
                 <Link href="/services/electrical-repairs">electrical</Link>,{" "}
                 <Link href="/services/cooling-system-repairs">cooling</Link>,{" "}
                 <Link href="/services/boat-maintenance">maintenance</Link>,{" "}
-                <Link href="/services/100-hour-service">100-hour service</Link>,{" "}
+                <Link href="/services/100-hour-service">100 hour boat service</Link>,{" "}
                 <Link href="/services/300-hour-service">300-hour service</Link>,{" "}
                 <Link href="/services/monthly-boat-maintenance">monthly maintenance</Link>,{" "}
                 <Link href="/services/boat-upholstery-canvas">upholstery &amp; canvas</Link>. Call{" "}

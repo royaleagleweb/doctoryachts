@@ -103,6 +103,35 @@ export default async function SpanishLocationPage({ params }: PageProps) {
               <p className="mt-3 text-steel">{loc.marinasNote}</p>
             </section>
 
+            {loc.sections?.map((section) => (
+              <section key={section.heading}>
+                <h2 className="font-display text-navy">{section.heading}</h2>
+                {section.body.map((p) => (
+                  <p key={p.slice(0, 40)} className="mt-3 text-steel">
+                    {p}
+                  </p>
+                ))}
+                {section.list && (
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-steel">
+                    {section.list.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                {section.links && section.links.length > 0 && (
+                  <p className="mt-4 text-sm text-steel">
+                    Ver también:{" "}
+                    {section.links.map((l, i) => (
+                      <span key={l.href}>
+                        {i > 0 ? " · " : ""}
+                        <Link href={l.href}>{l.label}</Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </section>
+            ))}
+
             <section>
               <h2 className="font-display text-navy">
                 Servicios de reparación de barcos en {loc.shortName}

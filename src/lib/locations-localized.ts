@@ -4,21 +4,80 @@ import { locations, type Location } from "./locations";
 type Overlay = Pick<
   Location,
   "seoTitle" | "seoDescription" | "h1" | "intro" | "content" | "marinasNote" | "keywords" | "faqs"
->;
+> &
+  Partial<Pick<Location, "sections">>;
 
 const es: Record<string, Overlay> = {
   "fort-lauderdale": {
-    seoTitle: "Reparación de barcos | Doctor Yachts | Fort Lauderdale, FL",
+    seoTitle: "Reparación de barcos y yates Fort Lauderdale | Doctor Yachts",
     seoDescription:
-      "Reparación y mantenimiento de yates móvil en Fort Lauderdale. Motores, eléctrico, plomería y sistema de enfriamiento. Presupuestos gratis — Doctor Yachts.",
-    h1: "Reparación de barcos en Fort Lauderdale — en el muelle, diagnóstico primero",
+      "Mecánico móvil de barcos y yates en Fort Lauderdale: motor, fuera de borda, eléctrico y enfriamiento en su slip. Llame o pida un presupuesto.",
+    h1: "Reparación de barcos y yates en Fort Lauderdale — en el muelle, diagnóstico primero",
     intro:
-      "Doctor Yachts da reparación de barcos y mantenimiento de yates en Fort Lauderdale y Broward—motor, eléctrico y sistemas, móvil y en el muelle.",
+      "Doctor Yachts es un mecánico móvil de barcos y yates en Fort Lauderdale y Broward. Vamos a su marina o muelle privado para motor, fuera de borda, eléctrico, enfriamiento y mantenimiento: primero diagnóstico, luego un plan claro.",
     content: [
       "Los dueños en Fort Lauderdale pueden contar con Doctor Yachts para reparaciones móviles y en el muelle. De sportfish y center consoles a cabin cruisers y motor yachts, trabajamos donde vive el bote cuando el acceso lo permite.",
       "Atendemos reparación de motores (interno y fuera de borda), reparación eléctrica de barcos, sistema de enfriamiento, sentina y plomería, y mantenimiento programado—incluido servicio 100 horas y 300 horas.",
       "Si busca un mecánico de yates en Fort Lauderdale por un no-arranque en el slip o un servicio antes de un viaje, primero diagnosticamos y damos presupuesto gratis del trabajo recomendado.",
       "Fort Lauderdale es de los mercados náuticos más densos del país—New River, Intracoastal, marinas cerca de Port Everglades y muelles privados. La reparación móvil aquí a menudo gana a esperar remolque o cupo de yard para no-arranques, carga y sobrecalentamiento.",
+    ],
+    sections: [
+      {
+        heading: "Dónde trabajamos en Fort Lauderdale",
+        body: ["Trabajamos de rutina en el muelle en estas zonas cuando hay acceso:"],
+        list: [
+          "New River y Las Olas: slips sobre el río y muelles cerca del centro, donde importan los horarios de los puentes y el espacio para amarrar",
+          "Intracoastal Waterway: muelles de Harbor Beach, Rio Vista y el este de Fort Lauderdale",
+          "Marinas cerca de Port Everglades",
+          "Muelles privados en todo Broward",
+          "Hacia el sur: Dania Beach, Hollywood y muelles cerca de Hallandale",
+        ],
+        links: [
+          { href: "/es/ubicaciones/dania-beach", label: "Reparación de barcos en Dania Beach" },
+          { href: "/es/ubicaciones/hollywood-fl", label: "Reparación de barcos en Hollywood" },
+          { href: "/es/ubicaciones/miami", label: "Reparación de barcos en Miami" },
+        ],
+      },
+      {
+        heading: "¿Reparación móvil o astillero? Evaluación honesta",
+        body: [
+          "Empezar en el muelle ahorra remolque y mínimos de astillero en no-arranques, baterías muertas, fallas de carga, impulsores y enfriamiento, bombas de sentina y servicio de rutina. El trabajo de fondo, el tren de propulsión mayor, la fibra estructural y los desarmes largos son de astillero, y se lo decimos en la primera visita.",
+          "Si el barco se inunda o hay riesgo de incendio, llame primero a emergencias. Eso no es una cita con un mecánico.",
+        ],
+        links: [
+          { href: "/es/servicios/reparacion-movil-de-barcos", label: "Reparación móvil de barcos" },
+        ],
+      },
+      {
+        heading: "Fuera de borda, motores internos y servicio programado",
+        body: [
+          "Los fuera de borda de center consoles y barcos de pesca, y los motores internos y sterndrive de gasolina o diésel en cruceros y yates, son trabajo diario. El servicio programado también: servicio de 100 horas o anual en agua salada antes de la temporada o un viaje, y la inspección de 300 horas cuando las horas lo piden.",
+        ],
+        links: [
+          { href: "/es/servicios/servicio-de-motor-fuera-de-borda", label: "Servicio de motor fuera de borda" },
+          { href: "/es/servicios/reparacion-de-motores-marinos", label: "Reparación de motores marinos" },
+          { href: "/es/servicios/servicio-100-horas", label: "Servicio 100 horas" },
+          { href: "/es/servicios/servicio-300-horas", label: "Servicio 300 horas" },
+          { href: "/es/servicios/mantenimiento-de-yates", label: "Mantenimiento de yates" },
+        ],
+      },
+      {
+        heading: "Qué tener a mano cuando llame",
+        body: ["Con estos datos confirmamos la visita y llevamos las piezas correctas a la primera:"],
+        list: [
+          "Nombre de la marina, número de slip, instrucciones de portón o seguridad y estacionamiento",
+          "Tipo de barco y marca, modelo y horas del motor si los sabe",
+          "Qué hace el barco y cuándo ocurre (arranque en frío, rearranque en caliente, a crucero)",
+          "Fotos o un video corto del problema o del horómetro",
+          "Los días que le funcionan",
+        ],
+        links: [
+          { href: "/es/reservar", label: "Reservar una visita" },
+          { href: "/es/presupuesto-gratis", label: "Pedir un presupuesto" },
+          { href: "/es/nosotros", label: "Sobre Doctor Yachts" },
+          { href: "/es", label: "Inicio" },
+        ],
+      },
     ],
     marinasNote:
       "Trabajamos en el muelle en marinas y muelles privados de Fort Lauderdale y Broward cuando hay acceso—incluido New River, Intracoastal y Port Everglades. Comparta marina, slip y portón al reservar.",
@@ -38,6 +97,16 @@ const es: Record<string, Overlay> = {
         question: "¿Qué zonas cerca de Fort Lauderdale cubren?",
         answer:
           "Fort Lauderdale y el resto de Broward, incluidos Dania Beach, Hollywood y Hallandale. Pregunte al reservar si no está seguro del acceso.",
+      },
+      {
+        question: "¿Reparan yates y también barcos más pequeños en Fort Lauderdale?",
+        answer:
+          "Sí. Atendemos barcos recreativos y yates—center consoles, sportfish, cabin cruisers y motor yachts—según la complejidad de los sistemas y el acceso al muelle. Si el trabajo necesita astillero o haul-out, se lo decimos temprano.",
+      },
+      {
+        question: "¿Trabajan con motores fuera de borda en Fort Lauderdale?",
+        answer:
+          "Sí. No-arranques, sobrecalentamiento, pérdida de potencia, fallas de carga y servicio por intervalos son llamadas comunes, y muchas se resuelven en el muelle cuando el acceso y las piezas lo permiten.",
       },
       {
         question: "¿Hay presupuesto gratis?",
@@ -174,7 +243,8 @@ const es: Record<string, Overlay> = {
 export function localizeLocation(loc: Location, locale: Locale): Location {
   if (locale !== "es") return loc;
   const overlay = es[loc.slug];
-  return overlay ? { ...loc, ...overlay } : loc;
+  // `sections` is English-only unless the overlay supplies its own.
+  return overlay ? { ...loc, ...overlay, sections: overlay.sections } : { ...loc, sections: undefined };
 }
 
 export function getLocalizedLocation(slug: string, locale: Locale) {

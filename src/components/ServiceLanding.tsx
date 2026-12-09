@@ -70,18 +70,67 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
   const enSlug = services.find((s) => s.id === service.id)?.slug ?? service.slug;
   const pagePath = servicePath(enSlug, locale);
   const hours = locale === "es" ? site.hoursEs : site.hours;
-  const extraLinks =
-    service.id === "maintenance"
-      ? locale === "es"
-        ? [
-            { href: servicePath("100-hour-service", locale), label: "servicio 100 horas" },
-            { href: servicePath("300-hour-service", locale), label: "servicio 300 horas" },
-          ]
-        : [
-            { href: servicePath("100-hour-service", locale), label: "100-hour service" },
-            { href: servicePath("300-hour-service", locale), label: "300-hour service" },
-          ]
-      : [];
+  const es = locale === "es";
+  const extraLinksById: Record<string, { href: string; label: string }[]> = {
+    maintenance: es
+      ? [
+          { href: servicePath("100-hour-service", locale), label: "servicio 100 horas" },
+          { href: servicePath("300-hour-service", locale), label: "servicio 300 horas" },
+          { href: servicePath("monthly-boat-maintenance", locale), label: "mantenimiento mensual" },
+          { href: servicePath("boat-upholstery-canvas", locale), label: "tapicería y lona" },
+        ]
+      : [
+          { href: servicePath("100-hour-service", locale), label: "100-hour service" },
+          { href: servicePath("300-hour-service", locale), label: "300-hour service" },
+          { href: servicePath("monthly-boat-maintenance", locale), label: "monthly maintenance" },
+          { href: servicePath("boat-upholstery-canvas", locale), label: "upholstery & canvas" },
+        ],
+    "monthly-maintenance": es
+      ? [
+          { href: servicePath("boat-maintenance", locale), label: "mantenimiento de yates" },
+          { href: servicePath("boat-upholstery-canvas", locale), label: "tapicería y lona" },
+        ]
+      : [
+          { href: servicePath("boat-maintenance", locale), label: "boat maintenance" },
+          { href: servicePath("boat-upholstery-canvas", locale), label: "upholstery & canvas" },
+        ],
+    "upholstery-canvas": es
+      ? [
+          { href: servicePath("monthly-boat-maintenance", locale), label: "mantenimiento mensual" },
+          { href: servicePath("boat-maintenance", locale), label: "mantenimiento de yates" },
+        ]
+      : [
+          { href: servicePath("monthly-boat-maintenance", locale), label: "monthly maintenance" },
+          { href: servicePath("boat-maintenance", locale), label: "boat maintenance" },
+        ],
+    // English-only cross-links that keep one page per query: the homepage owns
+    // "mobile boat mechanic", the mobile page owns "mobile boat repair".
+    "hour-100": es
+      ? []
+      : [
+          { href: servicePath("outboard-motor-repair", locale), label: "outboard motor repair" },
+          { href: servicePath("300-hour-service", locale), label: "300-hour service" },
+          { href: servicePath("monthly-boat-maintenance", locale), label: "monthly maintenance" },
+          { href: locationPath("fort-lauderdale", locale), label: "Fort Lauderdale boat repair" },
+        ],
+    outboard: es
+      ? []
+      : [
+          { href: servicePath("100-hour-service", locale), label: "100 hour boat service" },
+          { href: servicePath("marine-engine-repair", locale), label: "marine engine repair" },
+          { href: servicePath("mobile-boat-repair", locale), label: "mobile boat repair" },
+        ],
+    emergency: es
+      ? []
+      : [
+          { href: "/", label: "mobile boat mechanic in Fort Lauderdale" },
+          { href: locationPath("fort-lauderdale", locale), label: "Fort Lauderdale boat repair" },
+          { href: servicePath("outboard-motor-repair", locale), label: "outboard motor repair" },
+        ],
+  };
+  const extraLinks = extraLinksById[service.id] ?? [];
+  // `h1` is an English-only override; Spanish overlays never carry one.
+  const heading = !es && service.h1 ? service.h1 : service.title;
 
   return (
     <>
@@ -103,7 +152,7 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
 
       <PageHero
         eyebrow={sp.eyebrow(service.duration)}
-        title={service.title}
+        title={heading}
         description={
           <>
             {service.description}
@@ -151,6 +200,7 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
         ))}
         {extraLinks.length > 0 && (
           <p>
+            {es ? "Ver también: " : "See also: "}
             {extraLinks.map((l, i) => (
               <span key={l.href}>
                 {i > 0 ? " · " : ""}
