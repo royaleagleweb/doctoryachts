@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/analytics";
 import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -163,6 +164,7 @@ export function BookingForm() {
       const json = await res.json();
       const delivery = readDelivery(res.ok, json, f.sendFailed);
       if (!delivery.ok) throw new Error(delivery.error);
+      trackLead("book", locale);
       setConfirmation(delivery.confirmationId || json.confirmationId);
       setStatus("success");
     } catch (err) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,6 +58,22 @@ export default function PrivacyPage() {
               follow up. We do not sell your contact details.
             </p>
           </div>
+
+          {GA_MEASUREMENT_ID ? (
+            <div>
+              <h2 className="font-display text-navy">Site analytics</h2>
+              <p className="mt-3 text-steel">
+                We use Google Analytics to understand how the site is used, such as which pages
+                people visit and whether they tap the phone number or send a form. Google Analytics
+                uses cookies for this. We do not use it to sell your information. You can opt out
+                with the{" "}
+                <a href="https://tools.google.com/dlpage/gaoptout">
+                  Google Analytics Opt-out Browser Add-on
+                </a>
+                .
+              </p>
+            </div>
+          ) : null}
 
           <div>
             <h2 className="font-display text-navy">Questions</h2>
