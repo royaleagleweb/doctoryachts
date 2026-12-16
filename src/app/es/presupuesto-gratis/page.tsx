@@ -58,7 +58,7 @@ export default function SpanishEstimatePage() {
         description={
           <>
             Responda unas preguntas prácticas—qué pasa, dónde está el bote y cómo localizarlo.
-            Respondemos en horario {site.hoursEs}. ¿Prefiere hablar? Llame al{" "}
+            Respondemos en horario {site.hoursEs} ¿Prefiere hablar? Llame al{" "}
             <a href={site.phoneHref}>{site.phone}</a>.
           </>
         }

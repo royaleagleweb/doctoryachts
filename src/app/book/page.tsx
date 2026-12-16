@@ -59,7 +59,7 @@ export default function BookPage() {
         title="Book boat repair"
         description={
           <>
-            Four quick steps. We confirm by phone during {site.hours}. Submitting is a request—not
+            Four quick steps. We confirm by phone during {site.hours} Submitting is a request—not
             an instant lock. Prefer to talk first? Call {site.phone}.
           </>
         }

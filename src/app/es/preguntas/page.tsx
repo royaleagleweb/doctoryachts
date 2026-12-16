@@ -55,7 +55,7 @@ const groups = [
     faqs: [
       {
         question: "¿Cómo reservo un mecánico de yates móvil en el sur de la Florida?",
-        answer: `Reserve en línea o llame al ${site.phone}. Cuente el síntoma, tipo de bote, marina o muelle privado, slip y acceso. Confirmamos por teléfono de lunes a sábado, 7:00 a. m.–6:00 p. m. El mismo día depende de la agenda real y el acceso—no de un countdown falso.`,
+        answer: `Reserve en línea o llame al ${site.phone}. Cuente el síntoma, tipo de bote, marina o muelle privado, slip y acceso. Confirmamos por teléfono: ${site.hoursEs} El mismo día depende de la agenda real y el acceso—no de un countdown falso.`,
       },
       {
         question: "¿Dan presupuestos gratis?",
@@ -138,7 +138,7 @@ export default function SpanishFaqPage() {
         description={
           <>
             Respuestas de diagnóstico primero—intervalos, no-arranques, enfriamiento, eléctrico,
-            servicio 100 horas y 300 horas. Confirmamos en horario {site.hoursEs}.
+            servicio 100 horas y 300 horas. Confirmamos en horario {site.hoursEs}
           </>
         }
         actions={

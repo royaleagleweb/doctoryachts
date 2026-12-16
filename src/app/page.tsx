@@ -7,13 +7,13 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { MediaCard } from "@/components/MediaCard";
 import { ChartPlate, CoastChart } from "@/components/Nautical";
-import { ReviewLinks } from "@/components/ReviewLinks";
+import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/GoogleReviews";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
 import { publicLocations } from "@/lib/locations";
 import { homeMetaDescription } from "@/lib/page-meta";
-import { buildMetadata, faqJsonLd } from "@/lib/seo";
+import { buildMetadata, faqJsonLd, googleReviewsJsonLd } from "@/lib/seo";
 import { servicesInHubOrder } from "@/lib/services";
 import { homeFaqs, site } from "@/lib/site";
 
@@ -28,7 +28,7 @@ const homeServices = servicesInHubOrder();
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={faqJsonLd([...homeFaqs])} />
+      <JsonLd data={[faqJsonLd([...homeFaqs]), googleReviewsJsonLd()]} />
 
       <section className="chart-hero" aria-labelledby="home-hero-title">
         <div className="wrap chart-hero__layout">
@@ -40,7 +40,7 @@ export default function HomePage() {
             </h1>
             <p className="chart-hero__subhead">The mechanic who comes to the boat.</p>
             <p className="chart-hero__desc">
-              Fort Lauderdale, Miami, and nearby docks. We confirm by phone during Mon–Sat 7–6.
+              Fort Lauderdale, Miami, and nearby docks. We confirm by phone {site.hours}
             </p>
             <div className="chart-hero__actions">
               <Button href="/book">Book a visit</Button>
@@ -48,6 +48,7 @@ export default function HomePage() {
                 Call {site.phone}
               </Button>
             </div>
+            <GoogleRatingBadge />
           </div>
           <CoastChart />
         </div>
@@ -68,7 +69,7 @@ export default function HomePage() {
         </li>
         <li>
           <span className="lux-trust__dot" aria-hidden />
-          Mon–Sat 7–6
+          Mon–Fri 7–6 · Closed Sat &amp; Sun
         </li>
       </ul>
 
@@ -89,7 +90,7 @@ export default function HomePage() {
         </nav>
       </div>
 
-      <Section>
+      <Section id="services">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="reveal-in"><SectionHeading eyebrow="The shop" title="What we repair" /></div>
           <Link href="/services" className="text-sm font-semibold text-gold no-underline hover:text-gold-light">
@@ -206,32 +207,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section tone="soft">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="eyebrow">Reviews</p>
-            <h2 className="font-display">Read or leave a review</h2>
-            <p className="mt-3 text-steel">
-              Google and Yelp for Doctor Yachts in Fort Lauderdale. No invented ratings on this
-              site.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button href={site.profiles.google} target="_blank" rel="noopener noreferrer">
-              Google
-            </Button>
-            <Button href={site.profiles.yelp} variant="ghost" target="_blank" rel="noopener noreferrer">
-              Yelp
-            </Button>
-            <Link href="/reviews" className="text-sm font-semibold text-gold no-underline hover:text-gold-light">
-              Reviews page →
-            </Link>
-          </div>
-        </div>
-        <p className="mt-6">
-          <ReviewLinks />
-        </p>
-      </Section>
+      <GoogleReviewsSection />
 
       <FaqSection title="Common questions" faqs={homeFaqs} />
 

@@ -71,7 +71,7 @@ export const yachtFaqGroups: YachtFaqGroup[] = [
       {
         question: "How do I book a mobile yacht mechanic in South Florida?",
         answer:
-          `Book online or call ${site.phone}. Tell us the symptom, vessel type, marina or private dock, slip, and access notes such as a gate or parking. We confirm the visit by phone during Monday–Saturday 7:00 AM–6:00 PM and bring tools that match the complaint. Same-day depends on the real schedule and access—not a countdown or fake “two slots left.” Diagnose first, then we estimate recommended work.`,
+          `Book online or call ${site.phone}. Tell us the symptom, vessel type, marina or private dock, slip, and access notes such as a gate or parking. We confirm the visit by phone during ${site.hours} We bring tools that match the complaint. Same-day depends on the real schedule and access—not a countdown or fake “two slots left.” Diagnose first, then we estimate recommended work.`,
         next: { href: "/book", label: "Book a visit" },
       },
       {
@@ -305,7 +305,7 @@ export const yachtFaqGroups: YachtFaqGroup[] = [
       {
         question: "What should I do if I’m stuck at the dock and the boat won’t start?",
         answer:
-          `Make it safe. Check battery connections, the kill switch, and fuel basics. Do not keep cranking a hot starter. Write down alarms and the last time it ran. Then call ${site.phone} or book mobile diagnostics—share marina, slip, and gate notes. Most no-starts in Fort Lauderdale do not need a tow first. We confirm by phone during Monday–Saturday 7:00 AM–6:00 PM.`,
+          `Make it safe. Check battery connections, the kill switch, and fuel basics. Do not keep cranking a hot starter. Write down alarms and the last time it ran. Then call ${site.phone} or book mobile diagnostics—share marina, slip, and gate notes. Most no-starts in Fort Lauderdale do not need a tow first. We confirm by phone during ${site.hours}`,
         next: {
           href: "/guides/boat-wont-start-checklist",
           label: "Boat won’t start checklist",
@@ -339,7 +339,7 @@ export const yachtFaqGroups: YachtFaqGroup[] = [
       {
         question: "What should I check before a weekend trip on the boat?",
         answer:
-          "Bilge and pumps, battery switch and voltage, visible leaks, fuel level, telltale or raw-water discharge, and that seacocks you will use actually operate. Note any new alarms. If something already feels wrong, book before Saturday morning. A ten-minute walk-through beats a tow from a Fort Lauderdale canal. We confirm weekday and Saturday visits by phone during shop hours.",
+          `Bilge and pumps, battery switch and voltage, visible leaks, fuel level, telltale or raw-water discharge, and that seacocks you will use actually operate. Note any new alarms. If something already feels wrong, book before the weekend. A ten-minute walk-through beats a tow from a Fort Lauderdale canal. We confirm visits by phone during ${site.hours}`,
         next: { href: "/book", label: "Book a visit" },
       },
     ],
@@ -361,7 +361,7 @@ export const yachtFaqGroups: YachtFaqGroup[] = [
       {
         question: "When is a boat problem an emergency vs a scheduled visit?",
         answer:
-          `Emergency: uncontrolled water, strong fuel smell or fire risk, overheating that returns, total electrical loss, or a no-start when you must move for weather or safety. Scheduled: interval maintenance, slow electrical quirks, and issues that can wait until shop hours. If people or the vessel are at risk, get them safe first, then call ${site.phone}. We triage during Monday–Saturday 7:00 AM–6:00 PM.`,
+          `Emergency: uncontrolled water, strong fuel smell or fire risk, overheating that returns, total electrical loss, or a no-start when you must move for weather or safety. Scheduled: interval maintenance, slow electrical quirks, and issues that can wait until shop hours. If people or the vessel are at risk, get them safe first, then call ${site.phone}. We triage during ${site.hours}`,
         next: {
           href: "/guides/emergency-boat-repair-fort-lauderdale",
           label: "Emergency boat repair in Fort Lauderdale",

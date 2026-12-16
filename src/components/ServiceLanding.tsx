@@ -269,7 +269,7 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
           {sp.areaP3a} <a href={site.phoneHref}>{site.phone}</a>,{" "}
           <Link href={pathFor(locale, "/free-estimate")}>{sp.areaP3b}</Link>, {locale === "es" ? "o" : "or"}{" "}
           <Link href={`${pathFor(locale, "/book")}?service=${service.id}`}>{sp.areaP3c}</Link>. {sp.areaP3d}{" "}
-          {hours}.
+          {hours}
         </p>
       </TextBand>
 

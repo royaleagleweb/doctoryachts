@@ -8,14 +8,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { MediaCard } from "@/components/MediaCard";
 import { ChartPlate } from "@/components/Nautical";
 import { PageHero } from "@/components/PageHero";
-import { ReviewLinks } from "@/components/ReviewLinks";
+import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/GoogleReviews";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
 import { locationPath, servicePath } from "@/lib/i18n";
 import { publicLocations } from "@/lib/locations";
 import { homeMetaDescriptionEs } from "@/lib/page-meta";
-import { faqJsonLd, buildMetadata } from "@/lib/seo";
+import { faqJsonLd, buildMetadata, googleReviewsJsonLd } from "@/lib/seo";
 import { servicesInHubOrderLocalized } from "@/lib/services-localized";
 import { site } from "@/lib/site";
 
@@ -70,7 +70,7 @@ export default function SpanishHomePage() {
   const homeServices = servicesInHubOrderLocalized("es");
   return (
     <>
-      <JsonLd data={faqJsonLd(homeFaqsEs)} />
+      <JsonLd data={[faqJsonLd(homeFaqsEs), googleReviewsJsonLd()]} />
 
       <PageHero
         size="display"
@@ -79,7 +79,7 @@ export default function SpanishHomePage() {
         kicker="Primero diagnosticamos. En el muelle."
         title="Mecánico de yates móvil en Fort Lauderdale"
         subhead="El mecánico que va al barco."
-        description="Fort Lauderdale, Miami y muelles cercanos. Confirmamos por teléfono de lun a sáb, 7–6."
+        description={`Fort Lauderdale, Miami y muelles cercanos. Confirmamos por teléfono: ${site.hoursEs}`}
         actions={
           <>
             <Button href="/es/reservar">Reservar visita</Button>
@@ -89,6 +89,9 @@ export default function SpanishHomePage() {
           </>
         }
       />
+      <div className="wrap google-badge-row">
+        <GoogleRatingBadge locale="es" />
+      </div>
 
       <div className="problem-rail-wrap">
         <nav className="problem-rail" aria-label="Problemas comunes">
@@ -222,31 +225,7 @@ export default function SpanishHomePage() {
         </div>
       </Section>
 
-      <Section tone="soft">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="eyebrow">Reseñas</p>
-            <h2 className="font-display">Lea o deje una reseña</h2>
-            <p className="mt-3 text-steel">
-              Google y Yelp de Doctor Yachts en Fort Lauderdale. Sin ratings inventados en este sitio.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button href={site.profiles.google} target="_blank" rel="noopener noreferrer">
-              Google
-            </Button>
-            <Button href={site.profiles.yelp} variant="ghost" target="_blank" rel="noopener noreferrer">
-              Yelp
-            </Button>
-            <Link href="/reviews" className="text-sm font-semibold text-gold no-underline hover:text-gold-light">
-              Página de reseñas →
-            </Link>
-          </div>
-        </div>
-        <p className="mt-6">
-          <ReviewLinks />
-        </p>
-      </Section>
+      <GoogleReviewsSection locale="es" />
 
       <FaqSection title="Preguntas frecuentes" faqs={homeFaqsEs} />
       <CTA />
