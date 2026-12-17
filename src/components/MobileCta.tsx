@@ -16,15 +16,12 @@ export function MobileCta() {
   if (pathname === book || pathname === estimate) return null;
 
   return (
-    <div className="mobile-cta lg:hidden">
-      <a href={site.phoneHref} className="btn btn-ghost" aria-label={`${copy.mobileCta.call} ${site.phone}`}>
-        {copy.mobileCta.call}
+    <div className="mobile-cta lg:hidden" role="region" aria-label={copy.mobileCta.call}>
+      <a href={site.phoneHref} className="btn mobile-cta__call">
+        {site.phone}
       </a>
-      <Link href={estimate} className="btn btn-ghost">
-        {copy.mobileCta.estimate}
-      </Link>
-      <Link href={book} className="btn">
-        {copy.mobileCta.book}
+      <Link href={book} className="btn btn-ghost">
+        {copy.nav.book}
       </Link>
     </div>
   );

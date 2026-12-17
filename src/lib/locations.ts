@@ -35,7 +35,7 @@ export const locations: Location[] = [
       "We handle marine engine repair (inboard and outboard), boat electrical repairs, cooling system issues, bilge and plumbing systems, and scheduled boat maintenance.",
       "If you need a trusted boat mechanic in Fort Lauderdale for a no-start at the slip or planned service before a trip, we diagnose first and give free estimates on recommended work.",
       "Fort Lauderdale is one of the densest boating markets in the U.S.—New River, Intracoastal, Port Everglades–adjacent marinas, and private docks all demand different access logistics. Mobile boat repair here often beats waiting on a tow or yard slot for no-starts, charging faults, and overheating.",
-      "Searchers looking for boat repair Fort Lauderdale, outboard motor repair, or a mobile boat mechanic near Las Olas and East Fort Lauderdale get a diagnose-first independent mechanic—not a brokerage or detailing package upsell.",
+      "Searchers looking for boat repair Fort Lauderdale, outboard motor repair, or a mobile boat mechanic near Las Olas and East Fort Lauderdale get a diagnose-first independent mechanic—not a brokerage.",
     ],
     neighborhoods: [
       "Las Olas / New River",

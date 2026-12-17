@@ -64,7 +64,7 @@ export function CoastChart({ className = "" }: { className?: string }) {
           Line chart of the South Florida coast. Service areas, north to south: Palm Beach, Pompano
           Beach, Fort Lauderdale (primary), Dania Beach, Hollywood, and Miami.
         </title>
-        <g fill="none" stroke="#d4b15a" strokeWidth="0.8" opacity="0.28">
+        <g className="coast-chart__water" fill="none" stroke="#d4b15a" strokeWidth="0.8" opacity="0.45">
           <path d="M20 70 C 90 40, 160 110, 240 64 S 380 30, 470 96" />
           <path d="M10 130 C 100 90, 180 170, 270 120 S 400 80, 480 150" />
           <path d="M8 200 C 110 160, 190 240, 290 188 S 410 150, 478 214" />
@@ -74,14 +74,14 @@ export function CoastChart({ className = "" }: { className?: string }) {
           <path d="M30 510 C 150 470, 230 550, 330 498 S 420 460, 460 520" />
           <path d="M48 580 C 160 548, 250 610, 340 568 S 420 540, 455 590" />
         </g>
-        <g fill="none" stroke="#e2c56a" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
+        <g className="coast-chart__coast" fill="none" stroke="#e2c56a" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
           <path d="M36 108 L34 86 L78 74 L128 64 L176 58 L214 62 L248 78 L262 108 L258 142 L272 168 L296 196 L284 224 L274 256 L278 292 L286 326 L292 358 L290 390 L280 422 L262 452 L236 478 L204 500 L170 518 L138 532 L112 542 L98 528 L118 514 L148 496 L162 474 L150 450 L134 424 L122 392 L132 360 L118 328 L128 296 L112 264 L124 232 L108 204 L118 172 L104 146 L118 124 L86 118 L48 122 Z" />
           <path d="M156 516 C140 530 122 540 104 548" strokeWidth="1.15" />
           <ellipse cx="206" cy="372" rx="30" ry="22" strokeWidth="0.9" opacity="0.75" />
         </g>
         <g fill="#e8d08a" fontFamily="inherit">
           {PINS.map((pin) => (
-            <g key={pin.name}>
+            <g key={pin.name} className={pin.primary ? "coast-chart__pin coast-chart__pin--primary" : "coast-chart__pin"}>
               <circle
                 cx={pin.x}
                 cy={pin.y}

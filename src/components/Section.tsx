@@ -18,7 +18,7 @@ export function Section({
     tone === "soft" ? "section-soft" : tone === "dark" ? "section-dark" : "section-floor";
   return (
     <section id={id} className={[toneClass, className].filter(Boolean).join(" ")}>
-      <div className="wrap section-pad">{children}</div>
+      <div className="wrap section-pad reveal-in">{children}</div>
     </section>
   );
 }

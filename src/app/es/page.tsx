@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AnswerBox } from "@/components/AnswerBox";
-import { Button } from "@/components/Button";
-import { CTA } from "@/components/CTA";
-import { FaqSection } from "@/components/FaqSection";
+import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/GoogleReviews";
 import { JsonLd } from "@/components/JsonLd";
-import { MediaCard } from "@/components/MediaCard";
-import { ChartPlate } from "@/components/Nautical";
-import { PageHero } from "@/components/PageHero";
-import { ReviewLinks } from "@/components/ReviewLinks";
-import { Section } from "@/components/Section";
-import { SectionHeading } from "@/components/SectionHeading";
-import { ServiceCard } from "@/components/ServiceCard";
-import { locationPath, servicePath } from "@/lib/i18n";
-import { publicLocations } from "@/lib/locations";
+import { servicePath } from "@/lib/i18n";
 import { homeMetaDescriptionEs } from "@/lib/page-meta";
-import { faqJsonLd, buildMetadata } from "@/lib/seo";
-import { servicesInHubOrderLocalized } from "@/lib/services-localized";
+import { buildMetadata, googleReviewsJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { heroStill, heroStillSmall, serviceStills, type SunlitStill } from "@/lib/sunlit-media";
 
 export const metadata: Metadata = buildMetadata({
   title: "Mecánico de yates móvil Fort Lauderdale | Doctor Yachts",
@@ -33,223 +22,142 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const homeFaqsEs = [
+const hubs: { title: string; href: string; text: string; still: SunlitStill }[] = [
   {
-    question: "¿Dónde da servicio de mecánico de yates Doctor Yachts?",
-    answer:
-      "En el sur de la Florida—Fort Lauderdale, Miami / Miami Beach y el condado de Palm Beach—con servicio móvil y en el muelle cuando el acceso lo permite.",
+    title: "Reparación de motores",
+    href: servicePath("marine-engine-repair", "es"),
+    text: "Motores internos, diagnosticados en el muelle antes de piezas.",
+    still: serviceStills.engine,
   },
   {
-    question: "¿Qué hace un mecánico náutico?",
-    answer:
-      "Diagnostica y repara motores marinos, sistemas eléctricos, enfriamiento, bombas y sistemas relacionados. Doctor Yachts diagnostica primero para que entienda la falla antes de cambiar piezas.",
+    title: "Servicio de fuera de borda",
+    href: servicePath("outboard-motor-repair", "es"),
+    text: "Motores fuera de borda, donde el bote ya está.",
+    still: serviceStills.outboard,
   },
   {
-    question: "¿Ofrecen reparación móvil de barcos en Fort Lauderdale y el sur de la Florida?",
-    answer:
-      "Sí. La reparación móvil y en el muelle es un servicio núcleo para no-arranques, eléctrico, enfriamiento y mucho mantenimiento cuando la marina o el muelle privado son accesibles.",
+    title: "Eléctrico náutico",
+    href: servicePath("electrical-repairs", "es"),
+    text: "Arranque, carga y fallas eléctricas a bordo.",
+    still: serviceStills.electrical,
   },
   {
-    question: "¿Dan presupuestos gratis?",
-    answer:
-      "Sí. Cuando entendemos el síntoma y la ubicación, damos presupuesto gratis del trabajo recomendado para que decida antes de autorizar piezas y mano de obra.",
+    title: "Sistemas de enfriamiento",
+    href: servicePath("cooling-system-repairs", "es"),
+    text: "Agua cruda, impulsores y sobrecalentamiento en el slip.",
+    still: serviceStills.cooling,
   },
   {
-    question: "¿Reparán botes y yates?",
-    answer:
-      "Sí. Atendemos botes de recreo y yates—center consoles, cabin cruisers, sport yachts, motor yachts y más—según los sistemas y el acceso.",
+    title: "Mantenimiento y servicio 100/300 horas",
+    href: servicePath("boat-maintenance", "es"),
+    text: "Servicio de intervalo, incluso visitas de 100 y 300 horas.",
+    still: serviceStills.maintenance,
   },
   {
-    question: "¿Cómo reservo una reparación?",
-    answer:
-      "Reserve en línea (servicio, embarcación, horario, contacto) o llame al taller. Incluya marina, slip y síntomas para confirmar la visita y llevar las herramientas correctas.",
+    title: "Plomería náutica",
+    href: servicePath("plumbing-repairs", "es"),
+    text: "Bombas, fugas y agua dulce en el bote.",
+    still: serviceStills.plumbing,
   },
 ];
 
+const steps = [
+  { n: "01", t: "Llame o escriba con el problema", d: "Cuéntenos qué hace el bote y dónde está amarrado." },
+  { n: "02", t: "Vamos a su slip en Fort Lauderdale", d: "En el muelle cuando la marina o el muelle privado lo permiten." },
+  { n: "03", t: "Diagnóstico, reparación y prueba en el muelle", d: "Primero los hallazgos. Después la reparación, verificada antes de irnos." },
+];
+
+function Still({ still, priority = false }: { still: SunlitStill; priority?: boolean }) {
+  const small = still === heroStill ? heroStillSmall : null;
+  return (
+    <picture>
+      <source
+        type="image/avif"
+        srcSet={small ? `${small.avif} 900w, ${still.avif} 1600w` : still.avif}
+        sizes={small ? "100vw" : "(min-width: 900px) 33vw, 100vw"}
+      />
+      <img
+        src={still.webp}
+        alt={still.alt}
+        width={still.width}
+        height={still.height}
+        decoding="async"
+        fetchPriority={priority ? "high" : undefined}
+        loading={priority ? "eager" : "lazy"}
+      />
+    </picture>
+  );
+}
+
 export default function SpanishHomePage() {
-  const homeServices = servicesInHubOrderLocalized("es");
   return (
     <>
-      <JsonLd data={faqJsonLd(homeFaqsEs)} />
+      <JsonLd data={googleReviewsJsonLd()} />
 
-      <PageHero
-        size="display"
-        showMap
-        eyebrow="Doctor Yachts · el sur de la Florida"
-        kicker="Primero diagnosticamos. En el muelle."
-        title="Mecánico de yates móvil en Fort Lauderdale"
-        subhead="El mecánico que va al barco."
-        description="Fort Lauderdale, Miami y muelles cercanos. Confirmamos por teléfono de lun a sáb, 7–6."
-        actions={
-          <>
-            <Button href="/es/reservar">Reservar visita</Button>
-            <Button href={site.phoneHref} variant="ghost">
-              Llamar {site.phone}
-            </Button>
-          </>
-        }
-      />
-
-      <div className="problem-rail-wrap">
-        <nav className="problem-rail" aria-label="Problemas comunes">
-          <Link href="/es/reservar?service=engine-repair">
-            <strong>No arranca</strong>
-          </Link>
-          <Link href="/es/reservar?service=cooling">
-            <strong>Se sobrecalienta</strong>
-          </Link>
-          <Link href="/es/reservar?service=electrical">
-            <strong>Batería / corriente</strong>
-          </Link>
-          <Link href="/es/reservar?service=hour-100">
-            <strong>Servicio 100 horas</strong>
-          </Link>
-        </nav>
-      </div>
-
-      <Section>
-        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading eyebrow="El taller" title="Qué reparamos" />
-          <Link href="/es/servicios" className="text-sm font-semibold text-gold no-underline hover:text-gold-light">
-            Todos los servicios →
-          </Link>
+      <section className="sun-hero" aria-labelledby="home-hero-title">
+        <div className="wrap sun-hero__copy">
+          <h1 id="home-hero-title">Mecánica de yates en el muelle en Fort Lauderdale</h1>
+          <p>
+            Motores marinos, fuera de borda, eléctrico, enfriamiento, plomería y servicio de 100 y
+            300 horas en el muelle. Fort Lauderdale, Miami y slips cercanos. Confirmamos por
+            teléfono: {site.hoursEs}
+          </p>
+          <a className="btn" href={site.phoneHref}>
+            Llamar {site.phone}
+          </a>
+          <GoogleRatingBadge locale="es" className="sun-rating" />
         </div>
-        <div className="shop-grid">
-          {homeServices.map((service, i) => (
-            <ServiceCard key={service.id} service={service} index={i} compact locale="es" />
-          ))}
-        </div>
-      </Section>
+      </section>
 
-      <Section tone="soft">
-        <div className="max-w-3xl">
-          <div className="reveal-in space-y-8">
-            <AnswerBox
-              label="Respuesta rápida"
-              question="¿Quién es Doctor Yachts?"
-              answer="Doctor Yachts es un mecánico de yates y botes independiente que atiende Fort Lauderdale, Miami y el sur de la Florida con reparación de motores marinos, eléctrico, enfriamiento, diagnóstico y mantenimiento de yates, móvil y en el muelle. Presupuestos gratis. Primero diagnosticamos—reparamos lo que importa."
-            />
-            <div>
-              <h2 className="font-display">Mecánico náutico para Fort Lauderdale</h2>
-              <p className="mt-4 text-steel">
-                <Link href={locationPath("fort-lauderdale", "es")}>Reparación de barcos en Fort Lauderdale</Link>,{" "}
-                <Link href={servicePath("mobile-boat-repair", "es")}>mecánico móvil</Link>,{" "}
-                <Link href={servicePath("marine-engine-repair", "es")}>motores</Link>,{" "}
-                <Link href={servicePath("outboard-motor-repair", "es")}>fuera de borda</Link>,{" "}
-                <Link href={servicePath("electrical-repairs", "es")}>eléctrico</Link>,{" "}
-                <Link href={servicePath("cooling-system-repairs", "es")}>enfriamiento</Link>,{" "}
-                <Link href={servicePath("100-hour-service", "es")}>servicio 100 horas</Link>,{" "}
-                <Link href={servicePath("300-hour-service", "es")}>servicio 300 horas</Link>,{" "}
-                <Link href={servicePath("boat-maintenance", "es")}>mantenimiento de yates</Link>. Llame al{" "}
-                <a href={site.phoneHref}>{site.phone}</a> o <Link href="/es/reservar">reserve una visita</Link>.
-              </p>
-            </div>
-          </div>
-          <div className="reveal-in grid gap-3 sm:grid-cols-2 lg:sticky lg:top-36">
-            <div className="shot relative aspect-[4/5] sm:row-span-2 sm:aspect-auto sm:min-h-[26rem]">
-              <ChartPlate seed={3} icon="engine" />
-            </div>
-            <div className="shot relative aspect-[4/3]">
-              <ChartPlate seed={5} icon="electrical" />
-            </div>
-            <div className="shot relative aspect-[4/3]">
-              <ChartPlate seed={8} icon="diagnostics" />
-            </div>
-          </div>
-        </div>
-      </Section>
+      <figure className="sun-hero__photo">
+        <Still still={heroStill} priority />
+      </figure>
 
-      <Section>
-        <SectionHeading eyebrow="Cómo funciona" title="Llame. Diagnosticamos. Reparamos." />
-        <ol className="process-open reveal-in mt-12">
-          {[
-            { n: "01", t: "Cuéntenos el síntoma", d: "Qué está haciendo el bote—o qué dejó de hacer." },
-            { n: "02", t: "Planeamos la visita", d: "Marina, slip, acceso, un horario que sirva." },
-            { n: "03", t: "Diagnosticamos en sitio", d: "Hallazgos antes de piezas o mano de obra." },
-            { n: "04", t: "Reparamos con un plan", d: "Presupuesto gratis. Notas que puede guardar." },
-          ].map((step) => (
-            <li key={step.n}>
-              <span className="n">{step.n}</span>
-              <h3 className="font-display">{step.t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-steel">{step.d}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="soft">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="shot relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
-            <ChartPlate seed={11} icon="maintenance" />
-          </div>
-          <div className="reveal-in flex flex-col justify-center py-2">
-            <SectionHeading
-              eyebrow="Por qué Doctor Yachts"
-              title="Primero diagnosticamos. Después reparamos."
-              description="Motores, eléctrico, enfriamiento, bombas y cableado tratados como un solo sistema."
-            />
-            <ul className="mt-6 list-disc space-y-2 pl-5 text-sm text-steel">
-              <li>Primero en el muelle cuando el acceso lo permite</li>
-              <li>Hallazgos antes de piezas</li>
-              <li>Notas para el próximo viaje, yard o survey</li>
-            </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button href="/es/reservar">Reservar visita</Button>
-              <Button href="/es/nosotros" variant="ghost">
-                Sobre el taller
-              </Button>
-            </div>
-          </div>
+      <section className="sun-block" id="services" aria-labelledby="services-title">
+        <div className="wrap">
+          <h2 id="services-title">Servicios</h2>
+          <ul className="sun-services">
+            {hubs.map((hub) => (
+              <li key={hub.href}>
+                <Link href={hub.href} className="sun-service">
+                  <div className="sun-service__photo">
+                    <Still still={hub.still} />
+                  </div>
+                  <h3>{hub.title}</h3>
+                  <p>{hub.text}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Section>
+      </section>
 
-      <Section>
-        <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading eyebrow="Zonas de servicio" title="Dónde trabajamos" />
-          <Link href="/es/ubicaciones" className="text-sm font-semibold text-gold no-underline hover:text-gold-light">
-            Todas las zonas →
-          </Link>
+      <section className="sun-steps" aria-labelledby="steps-title">
+        <div className="wrap">
+          <h2 id="steps-title">Cómo funciona</h2>
+          <ol>
+            {steps.map((step) => (
+              <li key={step.n}>
+                <span>{step.n}</span>
+                <h3>{step.t}</h3>
+                <p>{step.d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div className="shop-grid shop-grid--areas">
-          {publicLocations.map((loc) => (
-            <MediaCard
-              key={loc.slug}
-              href={locationPath(loc.slug, "es")}
-              title={loc.name}
-              description={loc.region}
-            />
-          ))}
-        </div>
-      </Section>
+      </section>
 
-      <Section tone="soft">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="eyebrow">Reseñas</p>
-            <h2 className="font-display">Lea o deje una reseña</h2>
-            <p className="mt-3 text-steel">
-              Google y Yelp de Doctor Yachts en Fort Lauderdale. Sin ratings inventados en este sitio.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button href={site.profiles.google} target="_blank" rel="noopener noreferrer">
-              Google
-            </Button>
-            <Button href={site.profiles.yelp} variant="ghost" target="_blank" rel="noopener noreferrer">
-              Yelp
-            </Button>
-            <Link href="/reviews" className="text-sm font-semibold text-gold no-underline hover:text-gold-light">
-              Página de reseñas →
-            </Link>
-          </div>
-        </div>
-        <p className="mt-6">
-          <ReviewLinks />
-        </p>
-      </Section>
+      <GoogleReviewsSection locale="es" />
 
-      <FaqSection title="Preguntas frecuentes" faqs={homeFaqsEs} />
-      <CTA />
+      <section className="sun-close" aria-labelledby="close-title">
+        <div className="wrap">
+          <h2 id="close-title">El mecánico que va al barco.</h2>
+          <p>{site.hoursEs}</p>
+          <a className="btn" href={site.phoneHref}>
+            Llamar {site.phone}
+          </a>
+        </div>
+      </section>
     </>
   );
 }

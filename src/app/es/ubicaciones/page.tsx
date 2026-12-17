@@ -61,7 +61,7 @@ export default function SpanishLocationsPage() {
       <PageHero
         eyebrow="Zonas de servicio"
         title="Zonas de reparación de barcos en el sur de la Florida"
-        description="Cobertura de mecánico móvil y en el muelle en Broward, Miami-Dade y el condado de Palm Beach. Reserve—confirmamos por teléfono de lun a sáb, 7–6."
+        description={`Cobertura de mecánico móvil y en el muelle en Broward, Miami-Dade y el condado de Palm Beach. Reserve—confirmamos por teléfono: ${site.hoursEs}`}
         showMap
         actions={
           <>

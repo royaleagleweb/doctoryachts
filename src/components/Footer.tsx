@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { GoogleRatingBadge } from "@/components/GoogleReviews";
 import { ProfileLinks } from "@/components/ProfileLinks";
 import { ReviewLinks } from "@/components/ReviewLinks";
 import { t } from "@/lib/copy";
@@ -92,6 +93,7 @@ export function Footer() {
 
         <div className="md:col-span-3">
           <p className="text-sm font-semibold text-white">{copy.footer.book}</p>
+          <GoogleRatingBadge locale={locale} className="google-badge--footer" />
           <p className="mt-3 text-sm">
             {locale === "es" ? site.hoursEs : site.hours}
             <br />

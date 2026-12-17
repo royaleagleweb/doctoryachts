@@ -466,7 +466,7 @@ export const guides: Guide[] = [
       {
         heading: "How Doctor Yachts is different",
         body: [
-          "We market as the mechanic for boats and yachts—not a brokerage and not a detailing crew. The “doctor” idea means symptoms first, diagnosis second, parts third. That approach ranks well with owners tired of mystery invoices—and it matches how answer engines prefer clear, expert explanations.",
+          "We market as the mechanic for boats and yachts—not a brokerage. The “doctor” idea means symptoms first, diagnosis second, parts third. That approach ranks well with owners tired of mystery invoices—and it matches how answer engines prefer clear, expert explanations.",
         ],
       },
     ],

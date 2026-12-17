@@ -1,0 +1,582 @@
+/*
+  Coastal Sunlit Minimalist.
+  White and warm off-white surfaces, deep marine navy type and buttons.
+  Gold is reserved for Google review stars.
+*/
+
+:root {
+  --navy: #0b1f3a;
+  --navy-deep: #0b1f3a;
+  --navy-mid: #102a43;
+  --gold: #c4a35a;
+  --gold-deep: #c4a35a;
+  --gold-light: #c4a35a;
+  --pearl: #102a43;
+  --ivory: #ffffff;
+  --ink: #0b1f3a;
+  --steel: #3e5166;
+  --steel-light: #5c6e80;
+  --muted: #5c6e80;
+  --line: #e4e8ed;
+  --background: #ffffff;
+  --foreground: #0b1f3a;
+  --paper: #f8fafc;
+  --paper-deep: #f5f6f4;
+  --white: #ffffff;
+}
+
+html,
+body {
+  background: #ffffff;
+  background-image: none;
+  color: #102a43;
+  overflow-x: clip;
+}
+
+body,
+main,
+.page-hero,
+.chart-hero,
+.section-floor,
+.section-soft,
+.section-dark,
+.bg-navy,
+.bg-navy-deep,
+.bg-paper,
+.bg-paper-deep,
+.cta-band,
+.lux-cta,
+.lux-hero,
+.site-footer,
+.site-header,
+.mobile-cta,
+.problem-rail-wrap {
+  background-color: #ffffff;
+  background-image: none;
+  color: #102a43;
+}
+
+.section-soft,
+.sun-steps,
+.site-footer {
+  background-color: #f8fafc;
+}
+
+h1,
+h2,
+h3,
+.font-display,
+.page-hero h1,
+.chart-hero__title,
+.chart-hero__kicker,
+.chart-hero__subhead,
+.chart-hero__desc,
+.lux-cta__title,
+.lux-cta__desc {
+  color: #0b1f3a;
+}
+
+body,
+p,
+li,
+.chart-hero__desc,
+.text-steel,
+.text-muted {
+  color: #3e5166;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-lux), "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #0b1f3a;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.12;
+}
+
+body {
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #5c6e80;
+}
+
+a {
+  color: #0b1f3a;
+}
+
+a.btn,
+button.btn,
+a.btn:hover,
+button.btn:hover,
+a.btn:focus,
+button.btn:focus,
+a.btn:not(.btn-ghost),
+button.btn:not(.btn-ghost) {
+  background: #0b1f3a;
+  border-color: #0b1f3a;
+  color: #ffffff;
+  border-radius: 4px;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  transform: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+a.btn:hover,
+button.btn:hover,
+a.btn:not(.btn-ghost):hover,
+button.btn:not(.btn-ghost):hover {
+  background: #102a43;
+  border-color: #102a43;
+  color: #ffffff;
+}
+
+a.btn-ghost,
+button.btn-ghost,
+.page-hero a.btn-ghost,
+.chart-hero a.btn-ghost,
+.site-header a.btn-ghost,
+.site-footer a.btn-ghost,
+.mobile-cta a.btn-ghost,
+.lux-cta a.btn-ghost,
+.bg-navy a.btn-ghost {
+  background: #ffffff;
+  color: #0b1f3a;
+  border-color: #d5dbe2;
+}
+
+a.btn-ghost:hover,
+button.btn-ghost:hover,
+.page-hero a.btn-ghost:hover,
+.site-header a.btn-ghost:hover,
+.mobile-cta a.btn-ghost:hover {
+  background: #f8fafc;
+  color: #0b1f3a;
+  border-color: #0b1f3a;
+}
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e4e8ed;
+  backdrop-filter: none;
+}
+
+.sun-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.brand-wordmark {
+  color: #0b1f3a;
+  font-family: var(--font-lux), "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brand-wordmark__yachts,
+.site-footer .brand-wordmark,
+.site-footer .text-gold,
+.site-footer a,
+.site-header__link {
+  color: #0b1f3a;
+}
+
+.sun-header__nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sun-header__mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sun-header__call {
+  margin-left: 0.6rem;
+  min-height: 44px;
+}
+
+.site-header__link {
+  background-image: none;
+  color: #3e5166;
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  min-height: 44px;
+}
+
+.site-header__link:hover,
+.site-header__link.is-active {
+  color: #0b1f3a;
+  background-size: 0 0;
+}
+
+.site-header__menu,
+.site-header__item {
+  background: #ffffff;
+  color: #0b1f3a;
+  border-color: #e4e8ed;
+}
+
+@media (min-width: 1024px) {
+  .sun-header__nav {
+    display: flex;
+  }
+  .sun-header__mobile {
+    display: none;
+  }
+}
+
+.sun-hero {
+  background: #ffffff;
+  padding: 3.5rem 0 1.75rem;
+}
+
+.sun-hero__copy {
+  max-width: 46rem;
+}
+
+.sun-hero__copy p {
+  max-width: 65ch;
+  margin: 1.1rem 0 0;
+  font-size: 1.075rem;
+  color: #3e5166;
+}
+
+.sun-hero__copy .btn {
+  display: inline-flex;
+  margin-top: 1.5rem;
+}
+
+.sun-rating {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+  color: #0b1f3a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sun-rating .review-stars {
+  order: 2;
+}
+
+.sun-hero__photo {
+  margin: 1.75rem 0 0;
+}
+
+.sun-hero__photo img,
+.sun-service__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sun-hero__photo img {
+  height: auto;
+  max-height: none;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.sun-block,
+.sun-close {
+  padding: 4.5rem 0;
+  background: #ffffff;
+}
+
+.sun-block h2,
+.sun-steps h2,
+.sun-close h2,
+.google-reviews__head h2 {
+  margin: 0;
+}
+
+.sun-services {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .sun-services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sun-service {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #e4e8ed;
+  background: #ffffff;
+  color: #0b1f3a;
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+
+.sun-service:hover {
+  border-color: #0b1f3a;
+}
+
+.sun-service__photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #f5f6f4;
+}
+
+.sun-service h3 {
+  margin: 0.95rem 1rem 0;
+  font-family: var(--font-lux), "Playfair Display", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #0b1f3a;
+}
+
+.sun-service p {
+  margin: 0.4rem 1rem 1.1rem;
+  color: #3e5166;
+  font-size: 0.98rem;
+}
+
+.sun-steps {
+  border-top: 1px solid #e4e8ed;
+  border-bottom: 1px solid #e4e8ed;
+  padding: 3.5rem 0;
+}
+
+.sun-steps ol {
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .sun-steps ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sun-steps li + li {
+    border-left: 1px solid #e4e8ed;
+    padding-left: 1.5rem;
+  }
+}
+
+.sun-steps li {
+  padding: 1rem 1.25rem 0.25rem 0;
+}
+
+.sun-steps span {
+  color: #5c6e80;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.sun-steps h3 {
+  margin: 0.4rem 0 0;
+  max-width: 22ch;
+  font-family: var(--font-lux), "Playfair Display", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #0b1f3a;
+}
+
+.sun-steps p {
+  max-width: 36ch;
+  margin: 0.45rem 0 0;
+  color: #3e5166;
+}
+
+.sun-close {
+  text-align: left;
+}
+
+.sun-close p {
+  margin: 0.8rem 0 0;
+  color: #3e5166;
+}
+
+.sun-close .btn {
+  margin-top: 1.25rem;
+}
+
+.card,
+.review-card,
+.panel,
+.answer-box,
+.media-card {
+  background: #ffffff;
+  color: #102a43;
+  border: 1px solid #e4e8ed;
+  box-shadow: none;
+}
+
+.review-card__label,
+.review-card__name,
+.review-card__text,
+.google-reviews__score,
+.google-badge {
+  color: #102a43;
+}
+
+.review-stars,
+.review-stars .is-on {
+  color: #c4a35a;
+}
+
+.review-stars .is-off {
+  color: #e4e8ed;
+}
+
+.google-reviews__rating {
+  color: #0b1f3a;
+  font-family: var(--font-lux), "Playfair Display", Georgia, serif;
+}
+
+.site-footer {
+  border-top: 1px solid #e4e8ed;
+  color: #3e5166;
+}
+
+.site-footer a:hover {
+  color: #0b1f3a;
+}
+
+.mobile-cta {
+  background: #ffffff;
+  border-top: 1px solid #e4e8ed;
+  box-shadow: none;
+}
+
+.mobile-cta .btn,
+.mobile-cta .mobile-cta__call {
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+.input-field,
+select.input-field,
+textarea.input-field {
+  background: #ffffff;
+  color: #0b1f3a;
+  border-color: #d5dbe2;
+}
+
+.page-hero,
+.chart-hero {
+  color: #102a43;
+}
+
+.page-hero .btn-ghost,
+.chart-hero .btn-ghost {
+  color: #0b1f3a;
+}
+
+.lux-trust {
+  background: #ffffff;
+  color: #3e5166;
+  border-color: #e4e8ed;
+}
+
+.media-card-link:hover,
+.lux-cards .media-card-link:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.reveal-in {
+  transition-duration: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-service,
+  a.btn,
+  button.btn,
+  .reveal-in {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .sun-hero {
+    padding-top: 1.75rem;
+  }
+  .sun-hero__copy h1 {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+  }
+  .sun-block,
+  .sun-close {
+    padding: 3rem 0;
+  }
+}
+
+/* Beat the chart-theme button rule that forces navy labels. */
+a.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy),
+button.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy),
+a.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):hover,
+button.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):hover,
+a.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):focus,
+button.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):focus,
+a.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):focus-visible,
+button.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):focus-visible,
+.mobile-cta a.btn:not(.btn-ghost),
+.site-footer a.btn:not(.btn-ghost),
+.sun-header a.btn,
+.sun-hero a.btn,
+.sun-close a.btn {
+  background: #0b1f3a;
+  border-color: #0b1f3a;
+  color: #ffffff;
+}
+
+a.btn-ghost,
+button.btn-ghost,
+.page-hero a.btn-ghost,
+.chart-hero a.btn-ghost,
+.site-header a.btn-ghost,
+.site-footer a.btn-ghost,
+.mobile-cta a.btn-ghost,
+.section-dark a.btn-ghost,
+.google-review-actions a.btn-ghost {
+  background: #ffffff;
+  color: #0b1f3a;
+  border-color: #0b1f3a;
+}
+
+footer.site-footer .text-white,
+footer.site-footer .font-semibold,
+footer.site-footer .brand-wordmark,
+footer.site-footer .font-display {
+  color: #0b1f3a;
+}
