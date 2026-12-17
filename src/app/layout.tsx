@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, IBM_Plex_Sans } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
-import { AmbientMotes } from "@/components/AmbientMotes";
 import { DocumentLang } from "@/components/DocumentLang";
 import { Footer } from "@/components/Footer";
 import { GaPageViews, GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { MobileCta } from "@/components/MobileCta";
-import { PointerTrail } from "@/components/PointerTrail";
-import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { ICON_CACHE } from "@/lib/i18n";
@@ -18,20 +15,21 @@ import { homeMetaDescription } from "@/lib/page-meta";
 import { absoluteUrl, defaultOgImage, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { seoKeywords, site } from "@/lib/site";
 import "./globals.css";
+import "./coastal.css";
 
-/** Body face sitewide — IBM Plex Sans. */
-const plex = IBM_Plex_Sans({
+/** Body and UI — Inter. */
+const sans = Inter({
   variable: "--font-body",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-/** Serif for headlines on the nautical chart. */
-const lux = Cormorant_Garamond({
+/** Headlines — Playfair Display. */
+const display = Playfair_Display({
   variable: "--font-lux",
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -86,13 +84,10 @@ export default async function RootLayout({
 }) {
   const locale = await getRequestLocale();
   return (
-    <html lang={locale} className={`${plex.variable} ${lux.variable} h-full antialiased`}>
+    <html lang={locale} className={`${sans.variable} ${display.variable} h-full antialiased`}>
       <body className="relative flex min-h-full flex-col font-sans">
         <DocumentLang />
         <JsonLd data={[localBusinessJsonLd(locale), webSiteJsonLd()]} />
-        <ScrollProgress />
-        <AmbientMotes />
-        <PointerTrail />
         <ScrollReveal />
         <Header />
         <main className="relative z-[2] flex-1">{children}</main>

@@ -58,7 +58,7 @@ export const yachtFaqGroups: YachtFaqGroup[] = [
       {
         question: "Does yacht maintenance affect resale value?",
         answer:
-          "Yes. Buyers and surveyors look for service notes, not just a clean hull. Documented oil changes, impeller work, anode replacement, and electrical findings reduce surprise defects at survey. Mystery invoices and skipped years do the opposite. Doctor Yachts writes what was inspected, replaced, and recommended next so you have a paper trail for resale or the next yard. We are an independent mechanic shop, not a brokerage or detailing crew.",
+          "Yes. Buyers and surveyors look for service notes, not just a clean hull. Documented oil changes, impeller work, anode replacement, and electrical findings reduce surprise defects at survey. Mystery invoices and skipped years do the opposite. Doctor Yachts writes what was inspected, replaced, and recommended next so you have a paper trail for resale or the next yard. We are an independent mechanic shop, not a brokerage.",
         next: { href: "/services/boat-maintenance", label: "Boat maintenance" },
       },
     ],
@@ -352,7 +352,7 @@ export const yachtFaqGroups: YachtFaqGroup[] = [
       {
         question: "Why does my yacht smell like fuel or mildew?",
         answer:
-          "Fuel smell is a leak or spill until proven otherwise—ventilate, do not start if it is strong, and call. Mildew is heat, humidity, and standing water: air-conditioning condensate, wet lockers, or a bilge that never dries. We find the source in the fuel system, bilge, or plumbing rather than masking odor. Strong fuel odor is an emergency path, not a detailing job. We are a mechanic shop, not a polish crew.",
+          "Fuel smell is a leak or spill until proven otherwise—ventilate, do not start if it is strong, and call. Mildew is heat, humidity, and standing water: air-conditioning condensate, wet lockers, or a bilge that never dries. We find the source in the fuel system, bilge, or plumbing rather than masking odor. Strong fuel odor is an emergency path. We are a mechanic shop, not a polish crew.",
         next: {
           href: "/guides/emergency-boat-repair-fort-lauderdale",
           label: "Emergency boat repair in Fort Lauderdale",

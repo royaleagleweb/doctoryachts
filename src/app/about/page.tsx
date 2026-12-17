@@ -87,7 +87,7 @@ export default function AboutPage() {
                 tell you what’s optional versus urgent.
               </p>
               <p className="mt-4 text-steel">
-                We’re not a brokerage, not a detailing crew, and not a general handyman. Engines,
+                We’re not a brokerage and not a general handyman. Engines,
                 electrical, pumps, cooling, and the gray area where those systems fight each
                 other—that’s the work. Free estimates after diagnosis for recommended repairs.
               </p>
@@ -124,7 +124,7 @@ export default function AboutPage() {
             <div>
               <h2 className="font-display text-navy">What we are not</h2>
               <p className="mt-3 text-steel">
-                We are not a brokerage, not a detailing crew, and not a full paint-and-refit yard. When
+                We are not a brokerage and not a full paint-and-refit yard. When
                 a job needs haul-out, heavy structural work, or factory warranty dealer service, we say
                 so early and help you plan the right path. That honesty is part of the “doctor”
                 method—and better for owners than forcing every problem into a mobile visit.

@@ -84,7 +84,7 @@ export default function SpanishAboutPage() {
                 cerca—y le decimos qué es opcional vs urgente.
               </p>
               <p className="mt-4 text-steel">
-                No somos brokerage, no somos detailing ni un handyman general. Motores, eléctrico,
+                No somos brokerage ni un handyman general. Motores, eléctrico,
                 bombas, enfriamiento y la zona gris donde esos sistemas se pelean—ese es el trabajo.
                 Presupuesto gratis después del diagnóstico.
               </p>

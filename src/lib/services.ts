@@ -668,7 +668,7 @@ export const services: Service[] = [
         heading: "A practical Florida maintenance rhythm",
         body: [
           "In Florida saltwater use, annual service is a baseline—then adjust by engine hours and how hard you run the boat. Low use still ages fuel, batteries, and impellers. Sitting can be harder than running.",
-          "We prioritize the failure modes that strand South Florida owners most: cooling reliability, charging health, and safety systems (bilge pumps, kill circuits). Cosmetic detailing is not our product—mechanical readiness is.",
+          "We prioritize the failure modes that strand South Florida owners most: cooling reliability, charging health, and safety systems (bilge pumps, kill circuits). Cosmetic work is not our product—mechanical readiness is.",
         ],
         list: [
           "Every trip: bilge, battery switch, visual leaks, telltale stream",

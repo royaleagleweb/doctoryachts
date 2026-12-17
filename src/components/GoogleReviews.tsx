@@ -68,7 +68,7 @@ export function GoogleReviewCards() {
 }
 
 export function GoogleReviewActions({ locale = "en" }: { locale?: Locale }) {
-  const read = locale === "es" ? "Lea todas las reseñas" : "Read all reviews";
+  const read = locale === "es" ? "Lea todas las reseñas en Google" : "Read all reviews on Google";
   const write = locale === "es" ? "Deje una reseña" : "Leave a review";
   return (
     <div className="google-review-actions">
