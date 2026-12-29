@@ -1,0 +1,713 @@
+/*
+  Mediterranean Sun & Teak.
+  Warm sand canvas, marine navy type and buttons, oiled teak bands.
+  Gold is only for the Google review stars.
+*/
+
+:root {
+  --sand: #efe4d1;
+  --linen: #f5efe4;
+  --navy: #0f2438;
+  --navy-deep: #0f2438;
+  --navy-mid: #1a3654;
+  --gold: #c4a35a;
+  --gold-deep: #c4a35a;
+  --gold-light: #c4a35a;
+  --pearl: #0f2438;
+  --ivory: #f5efe4;
+  --ink: #0f2438;
+  --steel: #3d4c5c;
+  --steel-light: #5c6b78;
+  --muted: #5c6b78;
+  --line: #e0d3bf;
+  --background: #f5efe4;
+  --foreground: #0f2438;
+  --paper: #f5efe4;
+  --paper-deep: #efe4d1;
+  --white: #f5efe4;
+}
+
+html,
+body {
+  background: #f5efe4;
+  background-image: none;
+  color: #0f2438;
+  overflow-x: clip;
+}
+
+body,
+main,
+.page-hero,
+.chart-hero,
+.section-floor,
+.section-soft,
+.section-dark,
+.bg-navy,
+.bg-navy-deep,
+.bg-paper,
+.bg-paper-deep,
+.cta-band,
+.lux-cta,
+.lux-hero,
+.site-header,
+.problem-rail-wrap {
+  background-color: #f5efe4;
+  background-image: none;
+  color: #0f2438;
+}
+
+h1,
+h2,
+.font-display,
+.page-hero h1,
+.chart-hero__title {
+  font-family: var(--font-lux), "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #0f2438;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.08;
+}
+
+body {
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+p,
+li,
+.text-steel,
+.text-muted,
+.chart-hero__desc {
+  color: #3d4c5c;
+}
+
+.eyebrow {
+  color: #0f2438;
+  letter-spacing: 0.18em;
+}
+
+a {
+  color: #0f2438;
+}
+
+a.btn,
+button.btn,
+a.btn:hover,
+button.btn:hover,
+a.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy),
+button.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy),
+a.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):hover,
+button.btn:not(.btn-ghost):not(.btn-ghost-light):not(.btn-navy):hover {
+  background: #0f2438;
+  border-color: #0f2438;
+  color: #ffffff;
+  border-radius: 2px;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  transform: none;
+  transition: background-color 180ms ease;
+}
+
+a.btn:hover,
+button.btn:hover {
+  background: #1a3654;
+  border-color: #1a3654;
+  color: #ffffff;
+}
+
+a.btn-ghost,
+button.btn-ghost,
+.page-hero a.btn-ghost,
+.site-header a.btn-ghost,
+.site-footer a.btn-ghost,
+.mobile-cta a.btn-ghost {
+  background: transparent;
+  color: #0f2438;
+  border-color: #0f2438;
+}
+
+.site-header {
+  background: #efe4d1;
+  border-bottom: 0;
+  backdrop-filter: none;
+}
+
+.teak-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.75rem;
+  padding-block: 0.85rem;
+}
+
+.brand-wordmark {
+  color: #0f2438;
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.teak-header__nav {
+  display: none;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.teak-header__nav a {
+  color: #0f2438;
+  text-decoration: none;
+  font-size: 0.98rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.teak-header__phone {
+  font-weight: 600;
+}
+
+.teak-header__mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.teak-menu {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.teak-menu span {
+  display: block;
+  height: 2px;
+  background: #0f2438;
+}
+
+.site-header__menu,
+.site-header__item {
+  background: #efe4d1;
+  color: #0f2438;
+  border-color: #e0d3bf;
+}
+
+@media (min-width: 900px) {
+  .teak-header__nav {
+    display: flex;
+  }
+  .teak-header__mobile {
+    display: none;
+  }
+}
+
+.teak-hero {
+  position: relative;
+  min-height: min(78vh, 720px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #d7e6ea;
+}
+
+.teak-hero__photo,
+.teak-hero__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.teak-hero__copy {
+  position: relative;
+  z-index: 1;
+  width: min(1400px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding: 4.5rem 0 5.5rem;
+  max-width: 36rem;
+  margin-left: max(1.25rem, calc((100% - 1400px) / 2));
+}
+
+.teak-hero h1 {
+  margin: 0;
+  max-width: 8.5em;
+}
+
+.teak-hero__place {
+  margin: 0.85rem 0 0;
+  color: #0f2438;
+  font-size: 1.15rem;
+}
+
+.teak-hero .btn {
+  margin-top: 1.35rem;
+}
+
+.teak-hero__badge {
+  display: none;
+  margin-top: 1rem;
+  width: fit-content;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #0f2438;
+  color: #f5efe4;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.teak-hero__badge .review-stars {
+  color: #e0b15a;
+}
+
+.teak-trust {
+  background-color: #8a4e22;
+  background-image: linear-gradient(rgba(40, 22, 10, 0.42), rgba(40, 22, 10, 0.42)),
+    url("/images/teak/teak-texture.webp");
+  background-size: cover;
+  color: #fff8ee;
+  text-align: center;
+  padding: 0.95rem 1.25rem;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+}
+
+.teak-trust .review-stars {
+  color: #f0c56e;
+}
+
+.teak-section {
+  padding: 3.4rem 0 3.8rem;
+  background: #f5efe4;
+}
+
+.teak-kicker {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #0f2438;
+}
+
+.teak-section h2,
+.teak-dispatch h2,
+.teak-reviews h2 {
+  text-align: center;
+  margin: 0.35rem 0 0;
+}
+
+.teak-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teak-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+
+.teak-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms ease;
+}
+
+.teak-tile:hover img {
+  transform: scale(1.03);
+}
+
+.teak-tile span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.6rem 0.7rem 0.7rem;
+  background: linear-gradient(transparent, rgba(8, 16, 28, 0.72));
+  color: #fff;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.teak-dispatch {
+  display: grid;
+  background: #efe4d1;
+}
+
+.teak-dispatch__copy {
+  padding: 2.4rem 1.5rem 2rem;
+}
+
+.teak-dispatch__copy h2 {
+  text-align: left;
+}
+
+.teak-dispatch ol {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teak-dispatch li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0.6rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #d9cbb6;
+  color: #0f2438;
+  font-size: 1.15rem;
+}
+
+.teak-dispatch li span {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.teak-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  padding: 0.45rem;
+}
+
+.teak-gallery img,
+.teak-marina img,
+.teak-reviews__photo img,
+.teak-cta__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.teak-gallery figure,
+.teak-marina {
+  margin: 0;
+  overflow: hidden;
+}
+
+.teak-gallery figure {
+  min-height: 180px;
+}
+
+.teak-marina {
+  grid-column: 1 / -1;
+  height: clamp(180px, 28vw, 320px);
+}
+
+@media (min-width: 900px) {
+  .teak-dispatch {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .teak-dispatch__copy {
+    padding: 3.2rem 2.5rem;
+  }
+  .teak-gallery {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.teak-reviews {
+  display: grid;
+  background: #f5efe4;
+}
+
+.teak-reviews__copy {
+  padding: 2.6rem 1.4rem 2.4rem;
+}
+
+.teak-reviews h2 {
+  text-align: left;
+}
+
+.teak-reviews__score {
+  margin: 0.7rem 0 0;
+  color: #0f2438;
+  font-weight: 600;
+}
+
+.teak-reviews__score .review-stars {
+  color: #c4a35a;
+}
+
+.teak-reviews__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  margin-top: 0.8rem;
+}
+
+.teak-reviews__links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #0f2438;
+}
+
+.teak-review-cards {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teak-review-cards li {
+  background: #fbf7f0;
+  border: 1px solid #e0d3bf;
+  padding: 0.9rem 0.95rem 1rem;
+}
+
+.teak-review-cards .review-stars {
+  color: #c4a35a;
+}
+
+.teak-review-cards strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: #0f2438;
+  font-weight: 650;
+}
+
+.teak-review-cards p {
+  margin: 0.4rem 0 0;
+  color: #0f2438;
+  font-size: 0.95rem;
+}
+
+.teak-reviews__photo {
+  min-height: 420px;
+}
+
+@media (min-width: 900px) {
+  .teak-reviews {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  .teak-review-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teak-reviews__photo {
+    min-height: 100%;
+  }
+}
+
+.teak-cta {
+  position: relative;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.25rem;
+}
+
+.teak-cta__photo,
+.teak-cta__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.teak-cta__card {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+  background: #f3e6cf;
+  padding: 2.2rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.teak-cta__card h2 {
+  margin: 0;
+}
+
+.teak-cta__card .btn {
+  margin-top: 1.2rem;
+}
+
+.site-footer {
+  background-color: #8a4e22;
+  background-image: linear-gradient(rgba(40, 22, 10, 0.5), rgba(40, 22, 10, 0.5)),
+    url("/images/teak/teak-texture.webp");
+  background-size: cover;
+  color: #fff8ee;
+  border-top: 10px solid #0f2438;
+}
+
+.site-footer a,
+.site-footer .brand-wordmark,
+.site-footer .text-white,
+.site-footer .text-gold,
+.site-footer p,
+.site-footer address,
+.site-footer span {
+  color: #fff8ee;
+}
+
+.teak-footer {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.2rem 0 2.4rem;
+}
+
+@media (min-width: 800px) {
+  .teak-footer {
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: start;
+  }
+}
+
+.teak-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teak-footer li + li {
+  margin-top: 0.25rem;
+}
+
+.teak-footer a {
+  text-decoration: none;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-cta {
+  background-color: #8a4e22;
+  background-image: linear-gradient(rgba(40, 22, 10, 0.48), rgba(40, 22, 10, 0.48)),
+    url("/images/teak/teak-texture.webp");
+  background-size: cover;
+  border-top: 0;
+  box-shadow: none;
+  justify-content: center;
+}
+
+.mobile-cta a.mobile-cta__call,
+.mobile-cta a.btn.mobile-cta__call {
+  background: transparent;
+  border-color: transparent;
+  color: #fff8ee;
+  min-height: 48px;
+  width: 100%;
+  max-width: none;
+  font-size: 1.05rem;
+}
+
+.card,
+.review-card,
+.panel,
+.media-card {
+  background: #fbf7f0;
+  color: #0f2438;
+  border-color: #e0d3bf;
+}
+
+.review-stars,
+.review-stars .is-on {
+  color: #c4a35a;
+}
+
+.page-hero h1,
+.page-hero__desc,
+.page-hero__kicker {
+  color: #0f2438;
+}
+
+.page-hero__photo {
+  margin-top: 1.25rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.page-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.input-field,
+select.input-field,
+textarea.input-field {
+  background: #fffdf8;
+  color: #0f2438;
+  border-color: #e0d3bf;
+}
+
+@media (max-width: 899px) {
+  .teak-hero {
+    min-height: 0;
+    display: block;
+  }
+  .teak-hero__photo {
+    position: relative;
+    height: 280px;
+  }
+  .teak-hero__copy {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 1.6rem 1.25rem 1.2rem;
+    background: #f5efe4;
+  }
+  .teak-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .teak-services {
+    gap: 0.4rem;
+  }
+  .teak-tile span {
+    font-size: 0.72rem;
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teak-tile img,
+  a.btn,
+  button.btn {
+    transition: none;
+  }
+  .teak-tile:hover img {
+    transform: none;
+  }
+}

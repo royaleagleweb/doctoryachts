@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/GoogleReviews";
 import { JsonLd } from "@/components/JsonLd";
 import { servicePath } from "@/lib/i18n";
+import { googleReviews, googleReviewSummary } from "@/lib/google-reviews";
 import { homeMetaDescriptionEs } from "@/lib/page-meta";
 import { buildMetadata, googleReviewsJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { heroStill, heroStillSmall, serviceStills, type SunlitStill } from "@/lib/sunlit-media";
+import { teakStills, type TeakStill } from "@/lib/teak-media";
 
 export const metadata: Metadata = buildMetadata({
   title: "Mecánico de yates móvil Fort Lauderdale | Doctor Yachts",
@@ -22,60 +22,19 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const hubs: { title: string; href: string; text: string; still: SunlitStill }[] = [
-  {
-    title: "Reparación de motores",
-    href: servicePath("marine-engine-repair", "es"),
-    text: "Motores internos, diagnosticados en el muelle antes de piezas.",
-    still: serviceStills.engine,
-  },
-  {
-    title: "Servicio de fuera de borda",
-    href: servicePath("outboard-motor-repair", "es"),
-    text: "Motores fuera de borda, donde el bote ya está.",
-    still: serviceStills.outboard,
-  },
-  {
-    title: "Eléctrico náutico",
-    href: servicePath("electrical-repairs", "es"),
-    text: "Arranque, carga y fallas eléctricas a bordo.",
-    still: serviceStills.electrical,
-  },
-  {
-    title: "Sistemas de enfriamiento",
-    href: servicePath("cooling-system-repairs", "es"),
-    text: "Agua cruda, impulsores y sobrecalentamiento en el slip.",
-    still: serviceStills.cooling,
-  },
-  {
-    title: "Mantenimiento y servicio 100/300 horas",
-    href: servicePath("boat-maintenance", "es"),
-    text: "Servicio de intervalo, incluso visitas de 100 y 300 horas.",
-    still: serviceStills.maintenance,
-  },
-  {
-    title: "Plomería náutica",
-    href: servicePath("plumbing-repairs", "es"),
-    text: "Bombas, fugas y agua dulce en el bote.",
-    still: serviceStills.plumbing,
-  },
+const hubs: { title: string; href: string; still: TeakStill }[] = [
+  { title: "Reparación de motores", href: servicePath("marine-engine-repair", "es"), still: teakStills.engine },
+  { title: "Fuera de borda", href: servicePath("outboard-motor-repair", "es"), still: teakStills.outboard },
+  { title: "Eléctrico náutico", href: servicePath("electrical-repairs", "es"), still: teakStills.electrical },
+  { title: "Enfriamiento", href: servicePath("cooling-system-repairs", "es"), still: teakStills.cooling },
+  { title: "Mantenimiento", href: servicePath("boat-maintenance", "es"), still: teakStills.maintenance },
+  { title: "Plomería náutica", href: servicePath("plumbing-repairs", "es"), still: teakStills.plumbing },
 ];
 
-const steps = [
-  { n: "01", t: "Llame o escriba con el problema", d: "Cuéntenos qué hace el bote y dónde está amarrado." },
-  { n: "02", t: "Vamos a su slip en Fort Lauderdale", d: "En el muelle cuando la marina o el muelle privado lo permiten." },
-  { n: "03", t: "Diagnóstico, reparación y prueba en el muelle", d: "Primero los hallazgos. Después la reparación, verificada antes de irnos." },
-];
-
-function Still({ still, priority = false }: { still: SunlitStill; priority?: boolean }) {
-  const small = still === heroStill ? heroStillSmall : null;
+function Photo({ still, priority = false }: { still: TeakStill; priority?: boolean }) {
   return (
     <picture>
-      <source
-        type="image/avif"
-        srcSet={small ? `${small.avif} 900w, ${still.avif} 1600w` : still.avif}
-        sizes={small ? "100vw" : "(min-width: 900px) 33vw, 100vw"}
-      />
+      <source type="image/avif" srcSet={still.avif} />
       <img
         src={still.webp}
         alt={still.alt}
@@ -93,66 +52,107 @@ export default function SpanishHomePage() {
   return (
     <>
       <JsonLd data={googleReviewsJsonLd()} />
-
-      <section className="sun-hero" aria-labelledby="home-hero-title">
-        <div className="wrap sun-hero__copy">
-          <h1 id="home-hero-title">Mecánica de yates en el muelle en Fort Lauderdale</h1>
-          <p>
-            Motores marinos, fuera de borda, eléctrico, enfriamiento, plomería y servicio de 100 y
-            300 horas en el muelle. Fort Lauderdale, Miami y slips cercanos. Confirmamos por
-            teléfono: {site.hoursEs}
-          </p>
+      <section className="teak-hero" aria-labelledby="home-hero-title">
+        <div className="teak-hero__photo">
+          <Photo still={teakStills.hero} priority />
+        </div>
+        <div className="teak-hero__copy">
+          <h1 id="home-hero-title">Cuidado digno de su yate</h1>
+          <p className="teak-hero__place">Fort Lauderdale, FL</p>
           <a className="btn" href={site.phoneHref}>
             Llamar {site.phone}
           </a>
-          <GoogleRatingBadge locale="es" className="sun-rating" />
         </div>
       </section>
-
-      <figure className="sun-hero__photo">
-        <Still still={heroStill} priority />
-      </figure>
-
-      <section className="sun-block" id="services" aria-labelledby="services-title">
+      <p className="teak-trust">
+        5.0 ★ · {googleReviewSummary.reviewCount} reseñas de Google | En el muelle en Fort Lauderdale · Lun–Vie 7–18
+      </p>
+      <section className="teak-section" id="services">
         <div className="wrap">
-          <h2 id="services-title">Servicios</h2>
-          <ul className="sun-services">
+          <p className="teak-kicker">Servicios</p>
+          <h2>Cuidado para cada sistema a bordo</h2>
+          <ul className="teak-services">
             {hubs.map((hub) => (
               <li key={hub.href}>
-                <Link href={hub.href} className="sun-service">
-                  <div className="sun-service__photo">
-                    <Still still={hub.still} />
-                  </div>
-                  <h3>{hub.title}</h3>
-                  <p>{hub.text}</p>
+                <Link href={hub.href} className="teak-tile">
+                  <Photo still={hub.still} />
+                  <span>{hub.title}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
-
-      <section className="sun-steps" aria-labelledby="steps-title">
-        <div className="wrap">
-          <h2 id="steps-title">Cómo funciona</h2>
+      <section className="teak-dispatch">
+        <div className="teak-dispatch__copy">
+          <p className="teak-kicker" style={{ textAlign: "left" }}>
+            Servicio en el muelle
+          </p>
+          <h2>Cómo funciona el servicio en el muelle</h2>
           <ol>
-            {steps.map((step) => (
-              <li key={step.n}>
-                <span>{step.n}</span>
-                <h3>{step.t}</h3>
-                <p>{step.d}</p>
-              </li>
-            ))}
+            <li>
+              <span>01</span> Llame o escriba
+            </li>
+            <li>
+              <span>02</span> Vamos a su slip
+            </li>
+            <li>
+              <span>03</span> Probado y listo para el agua
+            </li>
           </ol>
         </div>
+        <div className="teak-gallery">
+          <figure>
+            <Photo still={teakStills.marina} />
+          </figure>
+          <figure>
+            <Photo still={teakStills.teak} />
+          </figure>
+          <figure>
+            <Photo still={teakStills.stern} />
+          </figure>
+          <figure>
+            <Photo still={teakStills.bow} />
+          </figure>
+        </div>
+        <figure className="teak-marina">
+          <Photo still={teakStills.marina} />
+        </figure>
       </section>
-
-      <GoogleReviewsSection locale="es" />
-
-      <section className="sun-close" aria-labelledby="close-title">
-        <div className="wrap">
-          <h2 id="close-title">El mecánico que va al barco.</h2>
-          <p>{site.hoursEs}</p>
+      <section className="teak-reviews" id="reviews">
+        <div className="teak-reviews__copy">
+          <h2>Lo que dicen los dueños</h2>
+          <p className="teak-reviews__score">5.0 ★ · {googleReviewSummary.reviewCount} reseñas de Google</p>
+          <div className="teak-reviews__links">
+            <a href={googleReviewSummary.readUrl} target="_blank" rel="noopener noreferrer">
+              Leer en Google
+            </a>
+            <a href={googleReviewSummary.writeUrl} target="_blank" rel="noopener noreferrer">
+              Dejar una reseña
+            </a>
+          </div>
+          <ul className="teak-review-cards">
+            {googleReviews.map((review) => (
+              <li key={review.name}>
+                <span className="review-stars" aria-label="5 de 5 estrellas">
+                  ★★★★★
+                </span>
+                <strong>{review.name}</strong>
+                <p>{review.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="teak-reviews__photo">
+          <Photo still={teakStills.reviews} />
+        </div>
+      </section>
+      <section className="teak-cta">
+        <div className="teak-cta__photo">
+          <Photo still={teakStills.cta} />
+        </div>
+        <div className="teak-cta__card">
+          <h2>Listos en su slip en Fort Lauderdale</h2>
           <a className="btn" href={site.phoneHref}>
             Llamar {site.phone}
           </a>

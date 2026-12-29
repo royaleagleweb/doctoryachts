@@ -18,7 +18,6 @@ export function CountUp({ value, decimals = 0, className }: CountUpProps) {
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setN(value);
       return;
     }
 

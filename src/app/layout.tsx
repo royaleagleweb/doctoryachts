@@ -15,7 +15,7 @@ import { homeMetaDescription } from "@/lib/page-meta";
 import { absoluteUrl, defaultOgImage, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { seoKeywords, site } from "@/lib/site";
 import "./globals.css";
-import "./coastal.css";
+import "./teak.css";
 
 /** Body and UI — Inter. */
 const sans = Inter({
@@ -30,6 +30,7 @@ const display = Playfair_Display({
   variable: "--font-lux",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/GoogleReviews";
 import { JsonLd } from "@/components/JsonLd";
 import { homeMetaDescription } from "@/lib/page-meta";
+import { googleReviews, googleReviewSummary } from "@/lib/google-reviews";
 import { buildMetadata, googleReviewsJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { heroStill, heroStillSmall, serviceStills, type SunlitStill } from "@/lib/sunlit-media";
+import { teakStills, type TeakStill } from "@/lib/teak-media";
 
 export const metadata: Metadata = buildMetadata({
   title: "Mobile Boat Mechanic Fort Lauderdale | Doctor Yachts",
@@ -13,65 +13,25 @@ export const metadata: Metadata = buildMetadata({
   path: "/",
 });
 
-const hubs: { title: string; href: string; text: string; still: SunlitStill }[] = [
-  {
-    title: "Engine Repair",
-    href: "/services/marine-engine-repair",
-    text: "Inboard marine engines, diagnosed at the dock before parts.",
-    still: serviceStills.engine,
-  },
-  {
-    title: "Outboard Service",
-    href: "/services/outboard-motor-repair",
-    text: "Outboard motors serviced and repaired where the boat sits.",
-    still: serviceStills.outboard,
-  },
-  {
-    title: "Marine Electrical",
-    href: "/services/electrical-repairs",
-    text: "Starting, charging, and onboard electrical faults.",
-    still: serviceStills.electrical,
-  },
-  {
-    title: "Cooling Systems",
-    href: "/services/cooling-system-repairs",
-    text: "Raw-water flow, impellers, and overheating traced at the slip.",
-    still: serviceStills.cooling,
-  },
-  {
-    title: "Maintenance & 100/300-Hour Service",
-    href: "/services/boat-maintenance",
-    text: "Interval service, including 100-hour and 300-hour dockside visits.",
-    still: serviceStills.maintenance,
-  },
-  {
-    title: "Marine Plumbing",
-    href: "/services/plumbing-repairs",
-    text: "Pumps, leaks, and freshwater plumbing on the boat.",
-    still: serviceStills.plumbing,
-  },
+const hubs: { title: string; href: string; still: TeakStill }[] = [
+  { title: "Engine Repair", href: "/services/marine-engine-repair", still: teakStills.engine },
+  { title: "Outboard Service", href: "/services/outboard-motor-repair", still: teakStills.outboard },
+  { title: "Marine Electrical", href: "/services/electrical-repairs", still: teakStills.electrical },
+  { title: "Cooling Systems", href: "/services/cooling-system-repairs", still: teakStills.cooling },
+  { title: "Routine Maintenance", href: "/services/boat-maintenance", still: teakStills.maintenance },
+  { title: "Marine Plumbing", href: "/services/plumbing-repairs", still: teakStills.plumbing },
 ];
 
-const steps = [
-  { n: "01", t: "Call or text with the issue", d: "Tell us what the boat is doing, and where it is tied up." },
-  { n: "02", t: "We come to your slip in Fort Lauderdale", d: "Dockside when the marina or private dock is accessible." },
-  { n: "03", t: "Diagnosed, repaired, and verified at the dock", d: "Findings first. Then the repair, checked before we leave." },
-];
-
-function Still({ still, priority = false }: { still: SunlitStill; priority?: boolean }) {
-  const small = still === heroStill ? heroStillSmall : null;
+function Photo({
+  still,
+  priority = false,
+}: {
+  still: TeakStill;
+  priority?: boolean;
+}) {
   return (
     <picture>
-      <source
-        type="image/avif"
-        srcSet={small ? `${small.avif} 900w, ${still.avif} 1600w` : still.avif}
-        sizes={small ? "100vw" : "(min-width: 900px) 33vw, 100vw"}
-      />
-      <source
-        type="image/webp"
-        srcSet={small ? `${small.webp} 900w, ${still.webp} 1600w` : still.webp}
-        sizes={small ? "100vw" : "(min-width: 900px) 33vw, 100vw"}
-      />
+      <source type="image/avif" srcSet={still.avif} />
       <img
         src={still.webp}
         alt={still.alt}
@@ -85,42 +45,51 @@ function Still({ still, priority = false }: { still: SunlitStill; priority?: boo
   );
 }
 
+function Stars() {
+  return (
+    <span className="review-stars" role="img" aria-label="5 out of 5 stars">
+      ★★★★★
+    </span>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
       <JsonLd data={googleReviewsJsonLd()} />
 
-      <section className="sun-hero" aria-labelledby="home-hero-title">
-        <div className="wrap sun-hero__copy">
-          <h1 id="home-hero-title">Dockside Yacht Care in Fort Lauderdale</h1>
-          <p>
-            Marine engines, outboards, electrical, cooling, plumbing, and 100- and 300-hour
-            service at the dock. Fort Lauderdale, Miami, and nearby South Florida slips. We
-            confirm by phone {site.hours}
-          </p>
+      <section className="teak-hero" aria-labelledby="home-hero-title">
+        <div className="teak-hero__photo">
+          <Photo still={teakStills.hero} priority />
+        </div>
+        <div className="teak-hero__copy">
+          <h1 id="home-hero-title">Care worthy of your yacht</h1>
+          <p className="teak-hero__place">Fort Lauderdale, FL</p>
           <a className="btn" href={site.phoneHref}>
             Call {site.phone}
           </a>
-          <GoogleRatingBadge className="sun-rating" />
+          <p className="teak-hero__badge">
+            5.0 <Stars /> · {googleReviewSummary.reviewCount} Google Reviews
+          </p>
         </div>
       </section>
 
-      <figure className="sun-hero__photo">
-        <Still still={heroStill} priority />
-      </figure>
+      <p className="teak-trust">
+        5.0 <Stars /> · {googleReviewSummary.reviewCount} Google Reviews
+        <span aria-hidden> | </span>
+        Dockside in Fort Lauderdale · Mon–Fri 7 AM–6 PM
+      </p>
 
-      <section className="sun-block" id="services" aria-labelledby="services-title">
+      <section className="teak-section" id="services" aria-labelledby="services-title">
         <div className="wrap">
-          <h2 id="services-title">Yacht services</h2>
-          <ul className="sun-services">
+          <p className="teak-kicker">Services</p>
+          <h2 id="services-title">Care for every system aboard</h2>
+          <ul className="teak-services">
             {hubs.map((hub) => (
               <li key={hub.href}>
-                <Link href={hub.href} className="sun-service">
-                  <div className="sun-service__photo">
-                    <Still still={hub.still} />
-                  </div>
-                  <h3>{hub.title}</h3>
-                  <p>{hub.text}</p>
+                <Link href={hub.href} className="teak-tile">
+                  <Photo still={hub.still} />
+                  <span>{hub.title}</span>
                 </Link>
               </li>
             ))}
@@ -128,27 +97,78 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sun-steps" aria-labelledby="steps-title">
-        <div className="wrap">
-          <h2 id="steps-title">How it works</h2>
+      <section className="teak-dispatch" id="dockside" aria-labelledby="dispatch-title">
+        <div className="teak-dispatch__copy">
+          <p className="teak-kicker" style={{ textAlign: "left" }}>
+            Dockside service
+          </p>
+          <h2 id="dispatch-title">How dockside service works</h2>
           <ol>
-            {steps.map((step) => (
-              <li key={step.n}>
-                <span>{step.n}</span>
-                <h3>{step.t}</h3>
-                <p>{step.d}</p>
+            <li>
+              <span>01</span> Call or Text
+            </li>
+            <li>
+              <span>02</span> We Come to Your Slip
+            </li>
+            <li>
+              <span>03</span> Tested &amp; Water-Ready
+            </li>
+          </ol>
+        </div>
+        <div className="teak-gallery">
+          <figure>
+            <Photo still={teakStills.marina} />
+          </figure>
+          <figure>
+            <Photo still={teakStills.teak} />
+          </figure>
+          <figure>
+            <Photo still={teakStills.stern} />
+          </figure>
+          <figure>
+            <Photo still={teakStills.bow} />
+          </figure>
+        </div>
+        <figure className="teak-marina">
+          <Photo still={teakStills.marina} />
+        </figure>
+      </section>
+
+      <section className="teak-reviews" id="reviews" aria-labelledby="reviews-title">
+        <div className="teak-reviews__copy">
+          <h2 id="reviews-title">What yacht owners say</h2>
+          <p className="teak-reviews__score">
+            5.0 <Stars /> · {googleReviewSummary.reviewCount} Google Reviews
+          </p>
+          <div className="teak-reviews__links">
+            <a href={googleReviewSummary.readUrl} target="_blank" rel="noopener noreferrer">
+              Read on Google
+            </a>
+            <a href={googleReviewSummary.writeUrl} target="_blank" rel="noopener noreferrer">
+              Leave a Review
+            </a>
+          </div>
+          <ul className="teak-review-cards">
+            {googleReviews.map((review) => (
+              <li key={review.name}>
+                <Stars />
+                <strong>{review.name}</strong>
+                <p>{review.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
+        </div>
+        <div className="teak-reviews__photo">
+          <Photo still={teakStills.reviews} />
         </div>
       </section>
 
-      <GoogleReviewsSection />
-
-      <section className="sun-close" aria-labelledby="close-title">
-        <div className="wrap">
-          <h2 id="close-title">The mechanic who comes to the boat.</h2>
-          <p>Monday–Friday, 7:00 AM – 6:00 PM. Closed Saturday and Sunday.</p>
+      <section className="teak-cta" aria-labelledby="cta-title">
+        <div className="teak-cta__photo">
+          <Photo still={teakStills.cta} />
+        </div>
+        <div className="teak-cta__card">
+          <h2 id="cta-title">Ready at your slip in Fort Lauderdale</h2>
           <a className="btn" href={site.phoneHref}>
             Call {site.phone}
           </a>
