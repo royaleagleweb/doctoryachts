@@ -78,7 +78,7 @@ export default function ContactPage() {
             <AnswerBox
               label="Quick answer"
               question="How do I reach Doctor Yachts?"
-              answer={`Call ${site.phone} during ${site.hours} for urgent boat repair triage, or send a message for free estimates and scheduling. We serve Fort Lauderdale, Miami, and nearby South Florida docks.`}
+              answer={`Call ${site.phone} for urgent boat repair triage. ${site.hours} Or send a message for free estimates and scheduling. We serve Fort Lauderdale, Miami, and nearby South Florida docks.`}
             />
             <Card className="card-accent p-6 sm:p-8">
               <p className="eyebrow">Direct lines</p>

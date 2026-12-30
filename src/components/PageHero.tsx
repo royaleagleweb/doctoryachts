@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CoastChart, CompassRose } from "@/components/Nautical";
+import type { TeakStill } from "@/lib/teak-media";
 
 type PageHeroProps = {
   eyebrow?: string;
@@ -11,6 +12,7 @@ type PageHeroProps = {
   meta?: ReactNode;
   size?: "default" | "display";
   showMap?: boolean;
+  photo?: TeakStill;
 };
 
 /** Navy band hero. Photo treatment was removed; brass type sits on the ink ground. */
@@ -24,6 +26,7 @@ export function PageHero({
   meta,
   size = "default",
   showMap = false,
+  photo,
 }: PageHeroProps) {
   const classes = [
     "page-hero",
@@ -53,6 +56,20 @@ export function PageHero({
         </div>
         {showMap ? <CoastChart /> : null}
       </div>
+      {photo ? (
+        <div className="wrap page-hero__photo">
+          <picture>
+            <source type="image/avif" srcSet={photo.avif} />
+            <img
+              src={photo.webp}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              decoding="async"
+            />
+          </picture>
+        </div>
+      ) : null}
     </section>
   );
 }

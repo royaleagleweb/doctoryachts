@@ -56,7 +56,7 @@ export default function SpanishBookPage() {
         title="Reserve reparación de barcos"
         description={
           <>
-            Cuatro pasos rápidos. Confirmamos por teléfono en horario {site.hoursEs}. Enviar es una
+            Cuatro pasos rápidos. Confirmamos por teléfono en horario {site.hoursEs} Enviar es una
             solicitud—no un candado instantáneo. ¿Prefiere hablar primero? Llame al {site.phone}.
           </>
         }

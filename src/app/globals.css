@@ -1646,3 +1646,209 @@ textarea.input-field {
     font-size: clamp(2.15rem, 10vw, 2.85rem);
   }
 }
+
+/* Motion: chart current, press, reviews. CSS only — no animation library. */
+.coast-chart__water path {
+  stroke-dasharray: 7 12;
+  animation: chart-current 34s linear infinite;
+}
+.coast-chart__coast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chart-swell 9s ease-in-out infinite;
+}
+.coast-chart__pin--primary {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-glow 3.6s ease-in-out infinite;
+}
+@keyframes chart-current {
+  to { stroke-dashoffset: -380; }
+}
+@keyframes chart-swell {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+@keyframes pin-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+a.btn,
+button.btn,
+.media-card-link,
+.review-card,
+.card {
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+a.btn:hover,
+button.btn:hover,
+.media-card-link:hover,
+.media-card-link:focus-visible {
+  transform: translateY(-3px);
+}
+.lux-cards .media-card-link:hover,
+.lux-cards .media-card-link:focus-visible {
+  transform: translateY(-6px);
+}
+a.btn:active,
+button.btn:active,
+.media-card-link:active {
+  transform: translateY(1px) scale(0.98);
+}
+.review-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.google-badge-row {
+  padding-bottom: 0.25rem;
+}
+.google-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+  color: var(--gold-light);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+}
+.google-badge:hover {
+  color: #fff;
+}
+.google-badge--footer {
+  margin-top: 0.9rem;
+}
+.review-stars {
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.review-stars .is-off {
+  opacity: 0.28;
+}
+.google-reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+.google-reviews__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin: 0.85rem 0 0;
+  color: var(--pearl);
+  font-size: 1.05rem;
+}
+.google-reviews__rating {
+  font-family: var(--font-lux), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.1rem, 6vw, 4.6rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: var(--gold);
+}
+.google-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.review-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .review-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.15rem 1.2rem 1.3rem;
+}
+.review-card__label {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.review-card__name {
+  margin: 0.4rem 0 0;
+  color: #fff;
+  font-family: var(--font-lux), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.review-card .review-stars {
+  margin-top: 0.45rem;
+}
+.review-card__text {
+  margin: 0.75rem 0 0;
+  color: var(--pearl);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.mobile-cta .mobile-cta__call {
+  flex: 1.4;
+  max-width: none;
+  min-height: 48px;
+  padding-inline: 0.7rem;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+@media (scripting: none) {
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coast-chart__water path,
+  .coast-chart__coast,
+  .coast-chart__pin--primary {
+    animation: none;
+  }
+  a.btn,
+  button.btn,
+  .media-card-link,
+  .review-card,
+  .card {
+    transition: none;
+  }
+  a.btn:hover,
+  a.btn:active,
+  button.btn:hover,
+  button.btn:active,
+  .media-card-link:hover,
+  .media-card-link:active,
+  .lux-cards .media-card-link:hover,
+  .review-card:hover {
+    transform: none;
+  }
+}

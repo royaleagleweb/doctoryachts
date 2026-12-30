@@ -20,6 +20,7 @@ import type { Service } from "@/lib/services";
 import { services } from "@/lib/services";
 import { getLocalizedServices } from "@/lib/services-localized";
 import { site } from "@/lib/site";
+import { hubPhoto } from "@/lib/teak-media";
 
 function relatedServices(all: Service[], currentId: string): Service[] {
   const others = all.filter((s) => s.id !== currentId);
@@ -121,6 +122,7 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
             </Button>
           </>
         }
+        photo={hubPhoto[service.id]}
         meta={
           <p className="page-hero__crumb">
             <Link href={pathFor(locale, "/")}>{sp.crumbHome}</Link>
@@ -131,6 +133,21 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
           </p>
         }
       />
+
+      {service.id === "maintenance" ? (
+        <section className="wrap" style={{ paddingBlock: "1.5rem" }}>
+          <h2 className="font-display">100-hour service</h2>
+          <p>
+            Manufacturer-interval dockside service around 100 hours or annual saltwater use.{" "}
+            <Link href={servicePath("100-hour-service", locale)}>100-hour service</Link>
+          </p>
+          <h2 className="font-display">300-hour service</h2>
+          <p>
+            The heavier interval, with deeper cooling, electrical, and fuel-system attention.{" "}
+            <Link href={servicePath("300-hour-service", locale)}>300-hour service</Link>
+          </p>
+        </section>
+      ) : null}
 
       <section className="border-b border-line bg-paper-deep">
         <div className="wrap py-10">
@@ -269,7 +286,7 @@ export function ServiceLanding({ service, locale }: { service: Service; locale: 
           {sp.areaP3a} <a href={site.phoneHref}>{site.phone}</a>,{" "}
           <Link href={pathFor(locale, "/free-estimate")}>{sp.areaP3b}</Link>, {locale === "es" ? "o" : "or"}{" "}
           <Link href={`${pathFor(locale, "/book")}?service=${service.id}`}>{sp.areaP3c}</Link>. {sp.areaP3d}{" "}
-          {hours}.
+          {hours}
         </p>
       </TextBand>
 

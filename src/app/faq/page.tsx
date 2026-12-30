@@ -67,7 +67,7 @@ export default function FaqPage() {
         description={
           <>
             Forty diagnose-first answers—service intervals, 100-hour and 300-hour service,
-            no-starts, cooling, electrical, generators. We confirm during {site.hours}.
+            no-starts, cooling, electrical, generators. We confirm during {site.hours}
           </>
         }
         actions={

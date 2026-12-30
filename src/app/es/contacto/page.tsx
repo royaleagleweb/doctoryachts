@@ -53,7 +53,7 @@ export default function SpanishContactPage() {
         description={
           <>
             Llame al <a href={site.phoneHref}>{site.phone}</a> o envíe un mensaje. Horario{" "}
-            {site.hoursEs}. Correo: {site.email}. Sur de la Florida—no Pompano Beach como mercado
+            {site.hoursEs} Correo: {site.email}. Sur de la Florida—no Pompano Beach como mercado
             principal.
           </>
         }

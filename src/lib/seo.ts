@@ -10,6 +10,7 @@ import {
   SHARE_WIDTH,
   shareImageForPath,
 } from "./share-image";
+import { googleReviewSummary, googleReviews } from "./google-reviews";
 import { site, seoKeywords } from "./site";
 
 type BuildMetaInput = {
@@ -133,10 +134,11 @@ export function localBusinessJsonLd(locale: Locale = "en") {
         name: "Florida",
       },
     })),
+    openingHours: [...site.hoursSchema],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         opens: "07:00",
         closes: "18:00",
       },
@@ -298,6 +300,37 @@ export function howToJsonLd(input: {
       position: i + 1,
       name: step.name,
       text: step.text,
+    })),
+  };
+}
+
+/** Rating and the reviews that are actually printed on the page. */
+export function googleReviewsJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${site.url}/#business`,
+    name: site.name,
+    url: site.url,
+    telephone: site.phoneSchema,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: googleReviewSummary.ratingLabel,
+      reviewCount: String(googleReviewSummary.reviewCount),
+      bestRating: "5",
+      worstRating: "1",
+    },
+    review: googleReviews.map((review) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: review.name },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(review.stars),
+        bestRating: "5",
+        worstRating: "1",
+      },
+      reviewBody: review.text,
+      itemReviewed: { "@id": `${site.url}/#business` },
     })),
   };
 }

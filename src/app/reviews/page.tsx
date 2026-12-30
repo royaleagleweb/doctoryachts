@@ -6,7 +6,9 @@ import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { GoogleRatingBadge, GoogleReviewActions, GoogleReviewCards } from "@/components/GoogleReviews";
+import { googleReviewSummary } from "@/lib/google-reviews";
+import { breadcrumbJsonLd, buildMetadata, googleReviewsJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -43,28 +45,34 @@ export default function ReviewsPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Reviews", path: "/reviews" },
-        ])}
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Reviews", path: "/reviews" },
+          ]),
+          googleReviewsJsonLd(),
+        ]}
       />
 
       <PageHero
         eyebrow="Reviews"
         title="Reviews & reputation"
         subhead="What we stand for on every visit."
-        description="Read or leave a review for Doctor Yachts on Google or Yelp. Below is what we stand for on every visit."
+        description="5.0 from 17 Google reviews for Doctor Yachts. Read them below, or leave a review on Google or Yelp."
         actions={
           <>
-            <Button href={site.profiles.google} target="_blank" rel="noopener noreferrer">
-              Google
-            </Button>
+            <GoogleReviewActions />
             <Button href={site.profiles.yelp} variant="ghost" target="_blank" rel="noopener noreferrer">
               Yelp
             </Button>
           </>
         }
       />
+
+      <Section id="reviews">
+        <GoogleRatingBadge />
+        <GoogleReviewCards />
+      </Section>
 
       <Section>
         <div className="space-y-10">
@@ -89,7 +97,7 @@ export default function ReviewsPage() {
             </p>
             <p className="mt-3 text-steel">
               Worked with us already? Leave a review on{" "}
-              <a href={site.profiles.google} rel="noopener noreferrer" target="_blank">
+              <a href={googleReviewSummary.writeUrl} rel="noopener noreferrer" target="_blank">
                 Google
               </a>{" "}
               or{" "}
@@ -99,19 +107,9 @@ export default function ReviewsPage() {
               . Questions: call <a href={site.phoneHref}>{site.phone}</a> or email{" "}
               <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
-            <p className="mt-4 flex flex-wrap gap-3">
-              <Button href={site.profiles.google} target="_blank" rel="noopener noreferrer">
-                Google
-              </Button>
-              <Button
-                href={site.profiles.yelp}
-                variant="ghost"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Yelp
-              </Button>
-            </p>
+            <div className="mt-4">
+              <GoogleReviewActions />
+            </div>
             <p className="mt-3 text-steel">
               Exploring service? See <Link href="/services">boat repair services</Link>,{" "}
               <Link href="/locations/fort-lauderdale">Fort Lauderdale coverage</Link>, or our{" "}

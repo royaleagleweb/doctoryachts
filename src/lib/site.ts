@@ -38,9 +38,9 @@ export const site = {
   hasMap: "https://maps.app.goo.gl/ju2JpRX8RPKPBKZF6",
   serviceArea: `${primaryMarket} — ${cityListText}`,
   region: primaryMarket,
-  hours: "Mon–Sat · 7:00 AM – 6:00 PM",
-  hoursEs: "Lun–Sáb · 7:00 a. m. – 6:00 p. m.",
-  hoursSchema: ["Mo-Sa 07:00-18:00"],
+  hours: "Monday–Friday, 7:00 AM – 6:00 PM. Closed Saturday and Sunday.",
+  hoursEs: "Lunes a viernes, 7:00 a. m. – 6:00 p. m. Cerrado sábado y domingo.",
+  hoursSchema: ["Mo-Fr 07:00-18:00"],
   freeEstimates: true,
   /** Set real profile URLs when ready; empty = hidden in UI */
   social: {
